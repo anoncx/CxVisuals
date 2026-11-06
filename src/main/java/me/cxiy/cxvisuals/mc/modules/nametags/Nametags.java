@@ -171,6 +171,10 @@ public final class Nametags {
     return module;
   }
 
+  public static boolean showsSelf() {
+    return module != null && module.showsSelf();
+  }
+
   public static void subject(boolean player) {
     subject = player;
   }
