@@ -172,6 +172,11 @@ public final class FontFace {
     return base.canDisplay(codepoint);
   }
 
+  public boolean draws(int codepoint) {
+    return Character.getType(codepoint) != Character.PRIVATE_USE
+        && (tier(codepoint) != SYSTEM || tiers[SYSTEM].canDisplay(codepoint));
+  }
+
   public boolean bundled(int codepoint) {
     return tier(codepoint) != SYSTEM;
   }

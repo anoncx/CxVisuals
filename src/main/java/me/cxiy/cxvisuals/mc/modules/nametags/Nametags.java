@@ -12,6 +12,7 @@ import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,6 +54,7 @@ public final class Nametags {
   private static final int MAX_PAGES = 16;
   private static final int MAX_PARSED = 512;
   private static final int SEGMENTS = 12;
+  private static final int MAX_SEGMENTS = 192;
   private static final int LINE_HEIGHT = 10;
   private static final float FONT_HEIGHT = 9.0F;
   private static final int SEE_THROUGH = 2;
@@ -98,12 +100,20 @@ public final class Nametags {
   private Nametags() {}
 
   private static final class Parsed {
-    final String[] text = new String[SEGMENTS];
-    final int[] color = new int[SEGMENTS];
-    final boolean[] bold = new boolean[SEGMENTS];
-    final boolean[] scrambled = new boolean[SEGMENTS];
+    String[] text = new String[SEGMENTS];
+    int[] color = new int[SEGMENTS];
+    boolean[] bold = new boolean[SEGMENTS];
+    boolean[] scrambled = new boolean[SEGMENTS];
     int segments;
     float width;
+
+    void grow() {
+      int room = text.length * 2;
+      text = Arrays.copyOf(text, room);
+      color = Arrays.copyOf(color, room);
+      bold = Arrays.copyOf(bold, room);
+      scrambled = Arrays.copyOf(scrambled, room);
+    }
   }
 
   private static final class Scan implements FormattedCharSink {
@@ -114,7 +124,7 @@ public final class Nametags {
 
     @Override
     public boolean accept(int position, Style style, int codepoint) {
-      if (!style.getFont().equals(FontDescription.DEFAULT) || !face(false).covers(codepoint)) {
+      if (!style.getFont().equals(FontDescription.DEFAULT) || !face(false).draws(codepoint)) {
         foreign = true;
         return false;
       }
@@ -130,10 +140,13 @@ public final class Nametags {
       if (run.length() == 0) {
         return;
       }
-      if (target.segments == SEGMENTS) {
+      if (target.segments == MAX_SEGMENTS) {
         foreign = true;
         run.setLength(0);
         return;
+      }
+      if (target.segments == target.text.length) {
+        target.grow();
       }
       int index = target.segments++;
       TextColor tint = current.getColor();
