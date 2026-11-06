@@ -55,6 +55,14 @@ public final class ShadersModule extends Module {
   public final NumberSetting outlineGlow;
   public final NumberSetting outlineFill;
   public final NumberSetting outlineSpeed;
+  public final BoolSetting border;
+  public final EnumSetting<Border> borderStyle;
+  public final PaletteSetting borderPalette;
+  public final NumberSetting borderIntensity;
+  public final NumberSetting borderSpeed;
+  public final NumberSetting borderReveal;
+  public final BoolSetting borderTint;
+  public final BoolSetting borderWarning;
   public final BoolSetting circles;
   public final PanelSetting circlePreview;
   public final PanelSetting circleShape;
@@ -187,6 +195,34 @@ public final class ShadersModule extends Module {
             .number("fill", "Fill", 10.0, 0.0, 60.0, 5.0, "%")
             .describe("How strongly the faces of the block are tinted.");
     outlineSpeed = outlineLook.number("speed", "Speed", 100.0, 0.0, 300.0, 10.0, "%");
+
+    Page edge = section("border", "Border");
+
+    Group borders = edge.group("Border shaders");
+    border =
+        borders
+            .bool("enabled", "Shade border", false)
+            .describe("Replaces the striped world border with a clean animated wall, or hides it.");
+
+    Group borderLook = edge.group("Look");
+    borderStyle = borderLook.enumOf("style", "Style", Border.DOTS, Border.LABELS);
+    borderPalette = borderLook.palette("colour", "Colour", 0);
+    borderIntensity = borderLook.number("intensity", "Intensity", 100.0, 10.0, 200.0, 5.0, "%");
+    borderSpeed = borderLook.number("speed", "Speed", 100.0, 0.0, 300.0, 10.0, "%");
+
+    Group borderVisibility = edge.group("Visibility");
+    borderReveal =
+        borderVisibility
+            .number("reveal", "Show within", 16.0, 4.0, 64.0, 2.0, "")
+            .describe("Blocks. The wall fades in as you come closer than this.");
+    borderTint =
+        borderVisibility
+            .bool("tint", "Status tint", true)
+            .describe("Turns the wall red while the border shrinks and green while it grows.");
+    borderWarning =
+        borderVisibility
+            .bool("warning", "Edge warning", true)
+            .describe("Keeps the red screen edge that shows when you stand close to the border.");
 
     Page jumps = section("circles", "Circles");
 
@@ -378,6 +414,26 @@ public final class ShadersModule extends Module {
 
   public float outlineSpeedScale() {
     return (float) (outlineSpeed.get() / 100.0);
+  }
+
+  public boolean borderLive() {
+    return enabled.get() && border.get();
+  }
+
+  public boolean borderWarns() {
+    return !borderLive() || borderWarning.get();
+  }
+
+  public float borderIntensityScale() {
+    return (float) (borderIntensity.get() / 100.0);
+  }
+
+  public float borderSpeedScale() {
+    return (float) (borderSpeed.get() / 100.0);
+  }
+
+  public float borderReach() {
+    return borderReveal.get().floatValue();
   }
 
   public boolean circlesLive() {

@@ -62,7 +62,8 @@
     "TextDisplayRendererMixin",
     "TextureBindingAccessor",
     "ToastManagerMixin",
-    "WeatherEffectRendererMixin"
+    "WeatherEffectRendererMixin",
+    "WorldBorderRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

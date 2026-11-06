@@ -17,6 +17,7 @@ import me.cxiy.cxvisuals.mc.modules.shaders.EntityShaders;
 import me.cxiy.cxvisuals.mc.modules.shaders.SceneDepth;
 import me.cxiy.cxvisuals.mc.modules.shaders.EntityTrails;
 import me.cxiy.cxvisuals.mc.modules.shaders.JumpCircles;
+import me.cxiy.cxvisuals.mc.modules.shaders.BorderShaders;
 import me.cxiy.cxvisuals.mc.modules.shaders.OutlineShaders;
 import me.cxiy.cxvisuals.mc.modules.shaders.SkyShaders;
 import me.cxiy.cxvisuals.mc.modules.swings.Swings;
@@ -109,6 +110,7 @@ public abstract class GameRendererMixin {
       CallbackInfo ci) {
     SkyShaders.render((GameRenderer) (Object) this);
     OutlineShaders.render((GameRenderer) (Object) this);
+    BorderShaders.render((GameRenderer) (Object) this);
     JumpCircles.render((GameRenderer) (Object) this);
     EntityTrails.render((GameRenderer) (Object) this);
     Swings.render((GameRenderer) (Object) this);

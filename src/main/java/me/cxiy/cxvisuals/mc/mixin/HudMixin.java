@@ -10,6 +10,7 @@ import me.cxiy.cxvisuals.mc.modules.animations.Animations;
 import me.cxiy.cxvisuals.mc.modules.hud.Hud;
 import me.cxiy.cxvisuals.mc.modules.idlecamera.IdleCamera;
 import me.cxiy.cxvisuals.mc.modules.map.Maps;
+import me.cxiy.cxvisuals.mc.modules.shaders.BorderShaders;
 import me.cxiy.cxvisuals.mc.modules.social.FriendsLink;
 import me.cxiy.cxvisuals.mc.modules.waypoints.Markers;
 import me.cxiy.cxvisuals.mc.modules.zoom.Zoom;
@@ -359,6 +360,17 @@ public abstract class HudMixin {
   @ModifyArg(method = "extractPlayerHealth", at = @At(value = "INVOKE", target = HEARTS), index = 8)
   private int cxvisuals$ghostHealth(int old) {
     return Animations.healthGhost(old);
+  }
+
+  @ModifyExpressionValue(
+      method = "extractVignette",
+      at =
+          @At(
+              value = "INVOKE",
+              target =
+                  "Lnet/minecraft/world/level/border/WorldBorder;getDistanceToBorder(Lnet/minecraft/world/entity/Entity;)D"))
+  private double cxvisuals$borderWarning(double distance) {
+    return BorderShaders.warns() ? distance : Double.POSITIVE_INFINITY;
   }
 
   @ModifyExpressionValue(
