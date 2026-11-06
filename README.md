@@ -137,6 +137,7 @@ Switch between Microsoft, offline and token accounts without restarting. The lis
 - **Death effects:** ritual, beam, dissolve, glitch, matrix, void. Under Iris shader packs the Ritual, Ascend and Glitch effects still move the real body, which the pack then shades like any entity
 - Entity effects, death effects, jump circles and trails show through tinted glass and water, because they are tested against the depth of the world before translucent blocks are drawn (on 26.2, and through Iris's own pre-translucent depth under shader packs)
 - **Block outline:** animated edges, corners or scan
+- **World border:** hide it, or swap the striped wall for dot matrix, glass, aurora or edge line styles that fade in as you come close, with an optional shrink and grow tint and a toggle for the red screen edge
 - **Fullbright:** luminance, gamma or night vision with an optional tint
 - **Swing trails:** smooth ribbons behind weapons, in the world and in first person
 
