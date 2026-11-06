@@ -34,7 +34,6 @@ final class WorldTextRenderer {
   private static final int VERTEX = 28;
   private static final int QUAD = VERTEX * 6;
   private static final int MAX_PAGES = 16;
-  private static final float RASTER = 2.0F;
   private static final float TEXEL = 1.0F / GlyphAtlas.PAGE_SIZE;
   private static final float UNSUNG = 0.45F;
   private static final float PULSE = 0.08F;
@@ -83,7 +82,7 @@ final class WorldTextRenderer {
       Stanza s = world.stanza(i);
       if (s.alive) {
         for (int part = 0; part < s.words; part++) {
-          face.layout(s.parts[part], RASTER);
+          face.field(s.parts[part]);
         }
       }
     }
@@ -178,7 +177,7 @@ final class WorldTextRenderer {
     float sin = (float) Math.sin(s.roll);
     float scale = s.scale;
     for (int part = 0; part < s.words; part++) {
-      TextRun run = face.layout(s.parts[part], RASTER);
+      TextRun run = face.field(s.parts[part]);
       if (run.lastPage < page || run.firstPage > page) {
         continue;
       }

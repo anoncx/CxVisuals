@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import me.cxiy.cxvisuals.gui.FontStyle;
+import me.cxiy.cxvisuals.gui.text.DistanceField;
 import me.cxiy.cxvisuals.gui.text.FontFace;
 import me.cxiy.cxvisuals.gui.text.GlyphAtlas;
 import me.cxiy.cxvisuals.gui.text.TextRun;
@@ -58,7 +59,6 @@ public final class Nametags {
   private static final int LINE_HEIGHT = 10;
   private static final float FONT_HEIGHT = 9.0F;
   private static final int SEE_THROUGH = 2;
-  private static final float RASTER = 2.0F;
   private static final float TEXEL = 1.0F / GlyphAtlas.PAGE_SIZE;
   private static final float CAP = 6.7F;
   private static final float BASELINE = 7.0F;
@@ -345,14 +345,14 @@ public final class Nametags {
     }
     CameraRenderState camera = renderer.gameRenderState().levelRenderState.cameraRenderState;
     if (disc == null) {
-      disc = disc();
+      disc = DistanceField.disc(McCanvas.engine().atlas(), DISC);
     }
     float plate = module.plate();
     for (int i = 0; i < total; i++) {
       Parsed tag = TAGS[i];
       for (int s = 0; s < tag.segments; s++) {
         if (!tag.scrambled[s]) {
-          face(tag.bold[s]).layout(tag.text[s], RASTER);
+          face(tag.bold[s]).field(tag.text[s]);
         }
       }
     }
@@ -442,20 +442,6 @@ public final class Nametags {
     }
   }
 
-  private static GlyphAtlas.Glyph disc() {
-    byte[] coverage = new byte[DISC * DISC];
-    float centre = DISC * 0.5F;
-    float radius = centre - 1.0F;
-    for (int y = 0; y < DISC; y++) {
-      for (int x = 0; x < DISC; x++) {
-        float distance = (float) Math.hypot(x + 0.5F - centre, y + 0.5F - centre);
-        coverage[y * DISC + x] =
-            (byte) Math.round(255.0F * Math.max(0.0F, Math.min(1.0F, radius - distance + 0.5F)));
-      }
-    }
-    return McCanvas.engine().atlas().place(coverage, DISC, DISC, 0.0F, 0.0F);
-  }
-
   private static void plate(int index, float alpha) {
     if (quads + 3 > MAX_QUADS || PLATE_WIDTH[index] == 0.0F) {
       return;
@@ -486,7 +472,7 @@ public final class Nametags {
     for (int s = 0; s < tag.segments; s++) {
       FontFace face = face(tag.bold[s]);
       String text = tag.scrambled[s] ? scramble(tag.text[s]) : tag.text[s];
-      TextRun run = face.layout(text, RASTER);
+      TextRun run = face.field(text);
       if (run.lastPage >= page && run.firstPage <= page) {
         int rgb = tag.color[s];
         for (int g = 0; g < run.count && quads < MAX_QUADS; g++) {

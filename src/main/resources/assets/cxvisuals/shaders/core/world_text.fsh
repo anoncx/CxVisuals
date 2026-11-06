@@ -23,10 +23,12 @@ float vnoise(vec2 p) {
 }
 
 void main() {
-    float coverage = texture(Sampler0, glyphUv).a;
+    float field = texture(Sampler0, glyphUv).a;
+    float soft = max(length(vec2(dFdx(field), dFdy(field))) * 0.5, 1.0e-4);
+    float coverage = smoothstep(0.5 - soft, 0.5 + soft, field);
     float alpha = coverage * vertexColor.a;
     if (erode.x > 0.0) {
-        vec2 p = glyphUv * 512.0 * 0.14 + erode.y * 1.618;
+        vec2 p = glyphUv * 512.0 * 0.07 + erode.y * 1.618;
         p += (vec2(vnoise(p * 1.9 + 3.1), vnoise(p * 1.9 + 7.7)) - 0.5) * 2.2;
         float n = vnoise(p) * 0.62 + vnoise(p * 2.3 + 11.0) * 0.38;
         n = clamp((n - 0.2) / 0.6, 0.0, 1.0);

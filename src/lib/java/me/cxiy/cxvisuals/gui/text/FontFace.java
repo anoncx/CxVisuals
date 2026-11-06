@@ -22,6 +22,7 @@ public final class FontFace {
   private static final int SCALE_STEPS = 4;
   private static final int MIN_STEP = SCALE_STEPS;
   private static final int MAX_STEP = SCALE_STEPS * 4;
+  private static final float FIELD_SCALE = 4.0F;
   private static final int MAX_LAYOUTS = 512;
   private static final int MAX_WIDTHS = 2048;
   private static final int OWN = 0;
@@ -34,6 +35,7 @@ public final class FontFace {
   private final class Strike {
     private final Font[] fonts = new Font[TIERS];
     private final float scale;
+    private final boolean field;
 
     @SuppressWarnings("unchecked")
     private final Map<Integer, GlyphAtlas.Glyph>[] glyphs = new Map[TIERS];
@@ -46,8 +48,9 @@ public final class FontFace {
           }
         };
 
-    private Strike(float scale) {
+    private Strike(float scale, boolean field) {
       this.scale = scale;
+      this.field = field;
       for (int tier = 0; tier < TIERS; tier++) {
         fonts[tier] = tiers[tier].deriveFont(logicalSize * scale);
         glyphs[tier] = new HashMap<>();
@@ -120,6 +123,12 @@ public final class FontFace {
       if (bounds.width <= 0 || bounds.height <= 0) {
         return GlyphAtlas.EMPTY;
       }
+      return field
+          ? DistanceField.glyph(atlas, single.getGlyphOutline(0), bounds)
+          : coverage(single, bounds);
+    }
+
+    private GlyphAtlas.Glyph coverage(GlyphVector single, Rectangle bounds) {
       int width = bounds.width + PADDING * 2;
       int height = bounds.height + PADDING * 2;
       BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
@@ -147,6 +156,7 @@ public final class FontFace {
   private final GlyphAtlas atlas;
   private final float capHeight;
   private final Strike[] strikes = new Strike[MAX_STEP + 1];
+  private Strike distance;
   private final Map<String, Float> widths = new HashMap<>();
 
   FontFace(Font loaded, Font fallback, int logicalSize, GlyphAtlas atlas) {
@@ -226,10 +236,20 @@ public final class FontFace {
     int step = Math.max(MIN_STEP, Math.min(MAX_STEP, Math.round(rasterScale * SCALE_STEPS)));
     Strike strike = strikes[step];
     if (strike == null) {
-      strike = new Strike(step / (float) SCALE_STEPS);
+      strike = new Strike(step / (float) SCALE_STEPS, false);
       strikes[step] = strike;
     }
     return strike.layout(text);
+  }
+
+  public TextRun field(String text) {
+    if (text.isEmpty()) {
+      return EMPTY;
+    }
+    if (distance == null) {
+      distance = new Strike(FIELD_SCALE, true);
+    }
+    return distance.layout(text);
   }
 
   private static GlyphVector shape(Font font, String text) {
