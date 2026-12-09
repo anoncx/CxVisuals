@@ -74,6 +74,18 @@ loom {
     }
 }
 
+// Client gametests live in the untracked src/gametest folder.
+if (file("src/gametest").isDirectory) {
+    fabricApi {
+        configureTests {
+            createSourceSet = true
+            modId = "cxvisuals-gametest"
+            enableGameTests = false
+            eula = true
+        }
+    }
+}
+
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(prop("jdk_version").toInt()))

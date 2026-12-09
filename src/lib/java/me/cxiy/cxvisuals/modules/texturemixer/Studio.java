@@ -27,6 +27,11 @@ public final class Studio {
     void pickFiles();
 
     void failed(String message);
+
+    /** Lets a host translate an imported pack's file layout into the one the studio reads. */
+    default Assets adapt(Assets imported) {
+      return imported;
+    }
   }
 
   public enum Phase {
@@ -182,7 +187,7 @@ public final class Studio {
       return;
     }
     try {
-      Assets assets = zip ? new ZipAssets(path) : new FolderAssets(path);
+      Assets assets = host.adapt(zip ? new ZipAssets(path) : new FolderAssets(path));
       String title = zip ? name.substring(0, name.length() - ZIP.length()) : name;
       Pack pack = new Pack(name, title, assets, imported);
       if (pack.size() == 0) {

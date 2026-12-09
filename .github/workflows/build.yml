@@ -11,7 +11,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        minecraft: ["26.2", "26.3"]
+        include:
+          - minecraft: "26.2"
+            command: ./gradlew assemble -Pmc=26.2
+            libs: build/libs
+          - minecraft: "26.3"
+            command: ./gradlew assemble -Pmc=26.3
+            libs: build/libs
+          - minecraft: "1.8.9"
+            command: ./gradlew -p versions/1.8.9 assemble
+            libs: versions/1.8.9/build/libs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -19,8 +28,8 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew assemble -Pmc=${{ matrix.minecraft }}
+      - run: ${{ matrix.command }}
       - uses: actions/upload-artifact@v4
         with:
           name: cxvisuals-${{ matrix.minecraft }}
-          path: build/libs/cxvisuals-*+${{ matrix.minecraft }}.jar
+          path: ${{ matrix.libs }}/cxvisuals-*+${{ matrix.minecraft }}.jar

@@ -42,7 +42,9 @@ def main():
         if not match:
             continue
         minecraft = match.group("minecraft")
-        versions = properties(root / "versions" / f"{minecraft}.properties")
+        flat = root / "versions" / f"{minecraft}.properties"
+        legacy = root / "versions" / minecraft / "gradle.properties"
+        versions = properties(flat if flat.exists() else legacy)
         data = jar.read_bytes()
         manifest = {
             "name": "CxVisuals",
@@ -53,7 +55,7 @@ def main():
             "size": len(data),
             "sha1": hashlib.sha1(data).hexdigest(),
             "sha256": hashlib.sha256(data).hexdigest(),
-            "requires": [{"project": "fabric-api", "version": versions["fabric_api_version"]}],
+            "requires": [{"project": "fabric-api" if flat.exists() else "legacy-fabric-api", "version": versions["fabric_api_version"]}],
             "notes": changes,
             "published": published,
         }
