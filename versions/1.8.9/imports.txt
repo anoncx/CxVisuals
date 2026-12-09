@@ -1,0 +1,12 @@
+com.mojang.blaze3d.vertex.DefaultVertexFormat=me.cxiy.cxvisuals.legacy.gpu.DefaultVertexFormat
+com.mojang.blaze3d.vertex.VertexConsumer=me.cxiy.cxvisuals.legacy.gpu.VertexConsumer
+com.mojang.renderpearl.api.pipeline.BlendFunction=me.cxiy.cxvisuals.legacy.gpu.BlendFunction
+com.mojang.renderpearl.api.pipeline.ColorTargetState=me.cxiy.cxvisuals.legacy.gpu.ColorTargetState
+com.mojang.renderpearl.api.pipeline.PrimitiveTopology=me.cxiy.cxvisuals.legacy.gpu.PrimitiveTopology
+com.mojang.renderpearl.api.pipeline.RenderPipeline=me.cxiy.cxvisuals.legacy.gpu.RenderPipeline
+net.minecraft.client.renderer.BindGroupLayouts=me.cxiy.cxvisuals.legacy.gpu.BindGroupLayouts
+net.minecraft.resources.Identifier=me.cxiy.cxvisuals.legacy.gpu.Identifier
+net.minecraft.client.gui.navigation.ScreenRectangle=me.cxiy.cxvisuals.legacy.gpu.ScreenRectangle
+net.minecraft.client.gui.render.TextureSetup=me.cxiy.cxvisuals.legacy.gpu.TextureSetup
+net.minecraft.client.renderer.state.gui.GuiElementRenderState=me.cxiy.cxvisuals.legacy.gpu.GuiElementRenderState
+net.minecraft.client.renderer.RenderPipelines=me.cxiy.cxvisuals.legacy.gpu.RenderPipelines
