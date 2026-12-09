@@ -24,7 +24,6 @@ import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 import org.lwjgl.opengl.GL32;
 
-/** Renders each avatar into a small texture the gallery and editor show as a live preview. */
 final class PreviewRenderer implements ModelPreviews {
   private static final int JOINTS = 128;
   private static final long TARGET_LIFE = 300L;
@@ -126,7 +125,6 @@ final class PreviewRenderer implements ModelPreviews {
     }
   }
 
-  /** Draws every requested preview; call outside any other framebuffer, once per frame. */
   void flush() {
     if (broken) {
       queue.clear();

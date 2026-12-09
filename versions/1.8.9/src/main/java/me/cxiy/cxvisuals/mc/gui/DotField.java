@@ -10,7 +10,6 @@ import me.cxiy.cxvisuals.mc.CxVisualsClient;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 
-/** The dotted menu backdrop, drawn as one full-screen shader pass. */
 public final class DotField {
   private static final int UNIFORM_SIZE = 16 * 5;
   private static final float CHANNEL = 1.0F / 255.0F;
@@ -21,7 +20,6 @@ public final class DotField {
 
   private DotField() {}
 
-  /** Returns false when the shader is unavailable, so the caller fills the screen itself. */
   public static boolean usable() {
     return !broken;
   }
@@ -38,10 +36,6 @@ public final class DotField {
     return (argb & 0xFF) * CHANNEL;
   }
 
-  /**
-   * Draws the field over the whole frame; cursor is in frame pixels from the top left. Returns
-   * false, and keeps returning false, once the shader fails to compile or draw.
-   */
   public static boolean draw(
       Gfx gfx, Theme t, float cursorX, float cursorY, float seconds, float pixelsPerUnit) {
     if (broken) {

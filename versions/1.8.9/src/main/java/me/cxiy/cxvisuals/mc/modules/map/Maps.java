@@ -37,7 +37,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 
-/** The minimap: scans chunks into the shared map world and feeds the HUD element. */
 public final class Maps {
   private static final String FOLDER = "maps";
   private static final long MAX_FRAME_NANOS = 100_000_000L;
@@ -180,7 +179,6 @@ public final class Maps {
     return root;
   }
 
-  /** Takes and clears the one-line status the map module shows after a share. */
   public static String notice() {
     String out = notice;
     notice = "";
@@ -199,7 +197,6 @@ public final class Maps {
     return openKey.getCode() == keyCode;
   }
 
-  /** Opens the full-screen map when the minimap is live and a world is loaded. */
   public static void open() {
     MinecraftClient mc = MinecraftClient.getInstance();
     if (live() && mc.world != null) {
@@ -426,7 +423,6 @@ public final class Maps {
         });
   }
 
-  /** Describes the player behind an entity id for the map's hover card, or null if not loaded. */
   public static MapPlayer player(int entityId) {
     MinecraftClient mc = MinecraftClient.getInstance();
     if (mc.world == null || !(mc.world.getEntityById(entityId) instanceof PlayerEntity who)) {
@@ -482,7 +478,6 @@ public final class Maps {
         states);
   }
 
-  /** Scans queued chunks within this frame's time budget; call once per rendered frame. */
   public static void frame() {
     long now = System.nanoTime();
     long elapsed = lastFrame == 0L ? 0L : Math.min(now - lastFrame, MAX_FRAME_NANOS);
@@ -494,7 +489,6 @@ public final class Maps {
     }
   }
 
-  /** Wipes the stored map of this world and dimension and scans the view again. */
   public static void erase() {
     MinecraftClient mc = MinecraftClient.getInstance();
     world.erase(root);

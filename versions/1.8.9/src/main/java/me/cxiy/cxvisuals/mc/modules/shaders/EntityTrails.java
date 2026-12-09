@@ -15,7 +15,6 @@ import net.minecraft.entity.projectile.FishingBobberEntity;
 import net.minecraft.entity.thrown.ThrowableEntity;
 import org.joml.Vector3f;
 
-/** Leaves a glowing wake behind entities that move fast enough. */
 public final class EntityTrails {
   private static final long CLOCK_WRAP = 3_600_000_000_000L;
   private static final float LIFE_SLACK = 0.1F;
@@ -37,7 +36,6 @@ public final class EntityTrails {
     return WAKES.count();
   }
 
-  /** Records each wanted entity's interpolated position and draws every live wake. */
   public static void render(float tickDelta) {
     ShadersModule module = Shaders.module();
     MinecraftClient mc = MinecraftClient.getInstance();

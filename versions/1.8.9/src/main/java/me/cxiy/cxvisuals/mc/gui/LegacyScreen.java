@@ -6,10 +6,6 @@ import net.minecraft.client.gui.screen.Screen;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
-/**
- * A screen drawn with the shared interface code: input arrives in unrounded interface units and
- * shared key codes, and drawing happens between {@link Gfx#begin} and {@link Gfx#end}.
- */
 public abstract class LegacyScreen extends Screen {
   private static final float MAX_FRAME_SECONDS = 0.1F;
   private static final float NOTCH = 120.0F;
@@ -29,14 +25,12 @@ public abstract class LegacyScreen extends Screen {
 
   protected void pointerScroll(float x, float y, float amount) {}
 
-  /** Returns true when the key was used. */
   protected boolean keyDown(int key, int scan, boolean control, boolean shift) {
     return false;
   }
 
   protected void typed(int codePoint) {}
 
-  /** What Escape does when no widget used it. */
   protected void escape() {
     client.setScreen(null);
   }

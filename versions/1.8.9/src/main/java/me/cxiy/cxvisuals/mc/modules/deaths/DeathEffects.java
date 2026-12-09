@@ -28,7 +28,6 @@ import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;
 
-/** Replaces the vanilla death animation with a styled corpse and particles around it. */
 public final class DeathEffects {
   private static final long CLOCK_WRAP = 3_600_000_000_000L;
   private static final int MARGIN = 6;
@@ -75,7 +74,6 @@ public final class DeathEffects {
     return !broken && module != null && module.effectsLive();
   }
 
-  /** Starts a corpse for every newly dying living entity and drops the finished ones. */
   public static void tick(MinecraftClient mc) {
     if (mc.world == null || !live()) {
       CORPSES.clear();
@@ -106,7 +104,6 @@ public final class DeathEffects {
     corpse.height = entity.height;
   }
 
-  /** True while the corpse of this entity is drawn by the effect, so vanilla must skip it. */
   public static boolean quiet(LivingEntity entity) {
     return live() && !drawing && CORPSES.find(entity.getEntityId()) != null;
   }
@@ -123,7 +120,6 @@ public final class DeathEffects {
             || module.only.get().contains(EntityType.getEntityName(entity)));
   }
 
-  /** Draws the corpses and their particles; call after the world with matrices captured. */
   public static void render() {
     MinecraftClient mc = MinecraftClient.getInstance();
     if (!live() || CORPSES.empty() || mc.world == null || !WorldView.ready()) {

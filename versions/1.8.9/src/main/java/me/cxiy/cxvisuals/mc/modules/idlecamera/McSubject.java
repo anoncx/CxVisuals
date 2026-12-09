@@ -12,7 +12,6 @@ final class McSubject {
 
   private McSubject() {}
 
-  /** Describes the entity the cinematic circles; 1.8.9 has no gliding or swimming poses. */
   static Subject of(Entity cameraEntity, float partialTicks) {
     Entity root = cameraEntity;
     while (root.vehicle != null) {

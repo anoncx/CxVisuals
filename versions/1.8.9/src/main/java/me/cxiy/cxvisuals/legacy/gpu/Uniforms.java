@@ -7,7 +7,6 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL30;
 import org.lwjgl.opengl.GL31;
 
-/** A std140 uniform block, filled in declaration order and uploaded on bind. */
 public final class Uniforms {
   private static final int VEC4 = 16;
 
@@ -20,7 +19,6 @@ public final class Uniforms {
     data = ByteBuffer.allocateDirect(capacity).order(ByteOrder.nativeOrder());
   }
 
-  /** Starts writing the block again from its first member. */
   public Uniforms reset() {
     at = 0;
     changed = true;
@@ -72,7 +70,6 @@ public final class Uniforms {
     return this;
   }
 
-  /** Uploads what changed and attaches the block to {@code binding}. */
   public void bind(int binding) {
     if (buffer == 0) {
       buffer = GL15.glGenBuffers();

@@ -17,7 +17,6 @@ base {
     archivesName = shared.getProperty("archives_base_name")
 }
 
-// Sources of the newest version that only differ in import names, listed in shared.txt.
 val portSources = tasks.register<Sync>("portSources") {
     val imports = file("imports.txt").readLines().filter { it.isNotBlank() }
         .map { it.substringBefore('=') to it.substringAfter('=') }
@@ -31,7 +30,6 @@ val portSources = tasks.register<Sync>("portSources") {
     into(layout.buildDirectory.dir("ported"))
 }
 
-// 1.8.9 reads language files as key=value and sounds with a category.
 val legacyAssets = tasks.register<LegacyAssets>("legacyAssets") {
     source.set(root.dir("src/main/resources/assets/cxvisuals"))
     output.set(layout.buildDirectory.dir("legacyAssets"))
@@ -68,9 +66,7 @@ dependencies {
 }
 
 loom {
-    // Loom's default console layout needs a newer log4j than 1.8.9 ships.
     log4jConfigs.setFrom(file("log4j-dev.xml"))
-    // The mixin annotation processor writes the refmap that maps yarn names to intermediary.
     mixin {
         useLegacyMixinAp = true
         defaultRefmapName = "cxvisuals-refmap.json"
@@ -116,7 +112,6 @@ tasks {
         }
     }
 
-    // The game ships Gson 2.2.4, so the newer one travels inside the jar under its own name.
     shadowJar {
         configurations = listOf(bundled)
         archiveClassifier = "bundled"

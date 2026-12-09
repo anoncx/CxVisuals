@@ -25,7 +25,6 @@ import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Draws the world border as a styled wall, replacing the vanilla one while it is on. */
 public final class BorderShaders {
   private static final float CLOCK_WRAP = 3600.0F;
   private static final float LONGEST_FRAME = 0.1F;
@@ -57,12 +56,10 @@ public final class BorderShaders {
     return passes;
   }
 
-  /** The share of the vanilla border still wanted: 1 when the shader is off or broken. */
   public static double vanillaShare() {
     return broken ? 1.0 : 1.0 - presence;
   }
 
-  /** Draws the border; call after the world, with the world camera matrices captured. */
   public static void render() {
     ShadersModule module = Shaders.module();
     boolean live = !broken && module != null && module.borderLive();

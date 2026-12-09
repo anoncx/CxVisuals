@@ -21,7 +21,6 @@ import net.minecraft.recipe.ShapedRecipeType;
 import net.minecraft.recipe.ShapelessRecipeType;
 import net.minecraft.recipe.SmeltingRecipeRegistry;
 
-/** Reads the item list and the crafting and smelting recipes out of the 1.8.9 registries. */
 final class VanillaData {
   private static final int OPTION_LIMIT = 32;
   private static final int ANY_VARIANT = 32767;
@@ -30,7 +29,6 @@ final class VanillaData {
 
   private VanillaData() {}
 
-  /** Lists every creative tab item once, in tab order, registering each in {@link Stacks}. */
   static int[] items() {
     List<ItemStack> stacks = new ArrayList<>(2048);
     for (ItemGroup group : ItemGroup.itemGroups) {
@@ -45,7 +43,6 @@ final class VanillaData {
     return toArray(order);
   }
 
-  /** Converts the shaped, shapeless and furnace recipes; special recipes are skipped. */
   static List<Recipe> recipes() {
     List<Recipe> out = new ArrayList<>(512);
     int table = Stacks.ofKind(new ItemStack(Blocks.CRAFTING_TABLE));

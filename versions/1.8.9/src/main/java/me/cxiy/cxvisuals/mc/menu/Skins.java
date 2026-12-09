@@ -24,11 +24,6 @@ import net.minecraft.client.gui.screen.world.EditWorldScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import org.lwjgl.input.Mouse;
 
-/**
- * Dresses vanilla screens in the custom menu while no world is loaded. Screens whose widgets can
- * all be themed are replaced by a form page; the rest keep their widgets over the dotted
- * backdrop.
- */
 final class Skins {
   enum Kind {
     NONE,
@@ -64,7 +59,6 @@ final class Skins {
 
   private Skins() {}
 
-  /** The skin of a screen, or null when the screen keeps its vanilla look. */
   static Skin of(Screen screen) {
     if (screen == null || !MenuStage.enabled() || MinecraftClient.getInstance().world != null) {
       return null;
@@ -108,26 +102,19 @@ final class Skins {
         : Section.OTHER;
   }
 
-  /**
-   * Forgets the screens the player came through; the title screen is the root. Also drops their
-   * skins, which hold the screen and so would never leave the weak map.
-   */
   static void home() {
     TRAIL_SCREENS.clear();
     SKINS.clear();
   }
 
-  /** Scale from game interface units to the shared interface units. */
   static float pointerScale() {
     return pointerScale;
   }
 
-  /** The mouse in the game's scaled interface units, measured from the top left. */
   static float mouseX(Screen screen) {
     return Mouse.getX() * (float) screen.width / MinecraftClient.getInstance().width;
   }
 
-  /** See {@link #mouseX}. */
   static float mouseY(Screen screen) {
     MinecraftClient client = MinecraftClient.getInstance();
     return (client.height - Mouse.getY() - 1) * (float) screen.height / client.height;
@@ -150,11 +137,6 @@ final class Skins {
     MenuStage.shell().show(skin.page, skin.section, depth + 1, false);
   }
 
-  /**
-   * Draws a themed screen in place of its vanilla one. The vanilla screen still draws first, off
-   * screen, so its own bookkeeping (server pings, the strings the form shows) keeps running.
-   * Returns false when the screen is not themed and should draw itself.
-   */
   static boolean render(Screen screen, int mouseX, int mouseY, float tickDelta) {
     Skin skin = of(screen);
     if (skin == null || skin.kind != Kind.NATIVE) {
@@ -186,11 +168,6 @@ final class Skins {
     return true;
   }
 
-  /**
-   * Replaces the vanilla background of a themed screen. Native screens draw their backdrop with
-   * the page; backdrop screens get the dots now. Returns true when the vanilla background must
-   * be skipped.
-   */
   static boolean background(Screen screen) {
     Skin skin = of(screen);
     if (skin == null) {

@@ -6,7 +6,6 @@ import me.cxiy.cxvisuals.mc.gui.UiSounds;
 import me.cxiy.cxvisuals.menu.views.Sfx;
 import net.minecraft.util.Identifier;
 
-/** Menu sounds, scaled by the menu volume setting. */
 final class McSfx implements Sfx {
   private static final float HOVER_PITCH = 0.96F;
   private static final float HOVER_STEP = 0.03F;

@@ -29,7 +29,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ServerInfo;
 
-/** The full-screen map: pan, zoom, search, waypoints and sharing, drawn by the shared view. */
 public final class MapScreen extends LegacyScreen {
   private static final MapHost HOST =
       new MapHost() {

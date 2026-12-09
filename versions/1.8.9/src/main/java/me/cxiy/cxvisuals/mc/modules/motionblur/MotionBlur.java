@@ -21,7 +21,6 @@ import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Smears the world along the camera's motion since the last frame, before the hand is drawn. */
 public final class MotionBlur {
   private static final int UNIFORM_SIZE = 64 + 16 * 3;
   private static final FloatBuffer MATRIX = BufferUtils.createFloatBuffer(16);
@@ -58,7 +57,6 @@ public final class MotionBlur {
     return passes;
   }
 
-  /** Runs the blur for the frame; call while the world's camera matrices are still loaded. */
   public static void apply(float tickDelta) {
     if (module == null || broken || !module.enabled.get()) {
       primed = false;

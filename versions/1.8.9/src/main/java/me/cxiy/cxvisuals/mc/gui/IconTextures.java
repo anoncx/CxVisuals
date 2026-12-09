@@ -48,7 +48,6 @@ final class IconTextures {
     return setups[oldest];
   }
 
-  /** Frees every uploaded image; later requests upload again. Call on the render thread. */
   void clear() {
     for (int i = 0; i < SLOTS; i++) {
       release(i);

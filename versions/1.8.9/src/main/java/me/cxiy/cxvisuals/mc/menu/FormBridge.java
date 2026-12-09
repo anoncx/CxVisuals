@@ -27,10 +27,6 @@ import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.resource.language.I18n;
 import org.lwjgl.input.Keyboard;
 
-/**
- * Feeds the themed form page from a vanilla screen: its buttons, text fields, list and the
- * strings it drew. Every press and edit is passed back to the vanilla widgets.
- */
 final class FormBridge implements FormSource {
   private static final int FOOTER = 60;
   private static final int LABEL_REACH = 24;
@@ -40,7 +36,6 @@ final class FormBridge implements FormSource {
   private static final Comparator<Part> READING =
       Comparator.<Part>comparingInt(part -> part.y).thenComparingInt(part -> part.x);
 
-  /** A control or caption placed on the vanilla screen. */
   private record Part(int x, int y, Control control, String caption) {}
 
   private final Screen screen;
@@ -51,7 +46,6 @@ final class FormBridge implements FormSource {
     this.screen = screen;
   }
 
-  /** Whether every widget on the screen can be shown as a themed control. */
   static boolean adaptable(Screen screen) {
     for (ButtonWidget button : buttons(screen)) {
       if (!themable(button.getClass())) {
@@ -67,11 +61,6 @@ final class FormBridge implements FormSource {
         || screen instanceof MultiplayerScreen;
   }
 
-  /**
-   * Plain buttons, option widgets, and buttons a screen declares itself (the Realms and sound
-   * sliders, skin toggles). Those only change click sound, label or drag, which the controls
-   * drive through the widget's own methods.
-   */
   private static boolean themable(Class<?> type) {
     if (type == ButtonWidget.class
         || type == OptionButtonWidget.class
@@ -88,7 +77,6 @@ final class FormBridge implements FormSource {
     return ((ScreenAccessor) screen).cxvisuals$buttons();
   }
 
-  /** Non-null instances of {@code type} held in fields of the screen's class chain. */
   private static <T> List<T> held(Screen screen, Class<T> type) {
     List<T> found = new ArrayList<>();
     for (Class<?> at = screen.getClass(); at != Screen.class; at = at.getSuperclass()) {
@@ -119,7 +107,6 @@ final class FormBridge implements FormSource {
     return lists.isEmpty() ? null : lists.get(0);
   }
 
-  /** Runs the vanilla draw and keeps the strings it drew; the themed page reads them next. */
   void capture(Runnable render) {
     Captions.record(captions, render);
   }
@@ -267,7 +254,6 @@ final class FormBridge implements FormSource {
     return StyledText.strip(line.text()).strip();
   }
 
-  /** The closest left-aligned string just above (or level with) the field. */
   private static Captions.Line labelFor(TextFieldWidget field, List<Captions.Line> left) {
     Captions.Line best = null;
     for (Captions.Line line : left) {

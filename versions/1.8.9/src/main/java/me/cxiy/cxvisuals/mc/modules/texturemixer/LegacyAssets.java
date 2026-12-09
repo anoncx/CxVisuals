@@ -11,10 +11,6 @@ import java.util.HashMap;
 import java.util.Map;
 import me.cxiy.cxvisuals.modules.texturemixer.Assets;
 
-/**
- * Shows a 1.8 pack under the folder names the studio expects: textures/blocks and textures/items
- * appear as textures/block and textures/item, and blockstates and models are rewritten to match.
- */
 final class LegacyAssets implements Assets {
   private static final String[][] FOLDERS = {
     {"textures/blocks/", "textures/block/"}, {"textures/items/", "textures/item/"}
@@ -30,7 +26,6 @@ final class LegacyAssets implements Assets {
     }
   }
 
-  /** Maps a studio texture key such as block/stone back to the folder 1.8 packs use. */
   static String legacyKey(String key) {
     if (key.startsWith("block/")) {
       return "blocks/" + key.substring("block/".length());

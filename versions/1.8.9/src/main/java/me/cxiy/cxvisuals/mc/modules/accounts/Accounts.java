@@ -97,7 +97,6 @@ public final class Accounts {
     }
   }
 
-  /** Intercepts a join when the server has a linked account; returns true when it took over. */
   public static boolean connecting(Screen parent, MinecraftClient mc, ServerInfo data) {
     if (bypass
         || module == null

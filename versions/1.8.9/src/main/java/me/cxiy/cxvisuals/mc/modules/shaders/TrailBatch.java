@@ -19,7 +19,6 @@ import me.cxiy.cxvisuals.modules.shaders.trails.Wakes;
 import org.joml.Matrix4fc;
 import org.lwjgl.opengl.GL11;
 
-/** Collects entity trail quads and draws them with the shared trail shader. */
 final class TrailBatch implements TrailSink {
   private static final float CLOCK_WRAP = 3600.0F;
   private static final float EXTRA_UNITS = 1000.0F;
@@ -31,7 +30,6 @@ final class TrailBatch implements TrailSink {
   private final ByteBuffer data = batch.data();
   private int quads;
 
-  /** Compiles the shader once; false when it does not build on this driver. */
   static boolean compiles() {
     if (program != null) {
       return true;
@@ -54,7 +52,6 @@ final class TrailBatch implements TrailSink {
     return quads;
   }
 
-  /** Draws the built quads into the current framebuffer with depth testing and no depth writes. */
   void draw(Matrix4fc viewProjection, ShadersModule module, float clock) {
     Palette palette = module.trailPalette.get();
     int first = palette.first();

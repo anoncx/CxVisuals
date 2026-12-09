@@ -18,7 +18,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 
-/** Finds the front of a mob's head on its entity texture, for the map heads. */
 final class MobFaces {
   private static final int LIMIT = 256;
   private static final long FRESH_NANOS = 1_000_000_000L;
@@ -32,7 +31,6 @@ final class MobFaces {
   private final Map<Integer, Known> byEntity = new HashMap<>(64);
   private final Map<EntityModel, float[]> heads = new HashMap<>(64);
 
-  /** Returns the head face of the mob with this entity id, or null when it has none. */
   Face face(int entityId) {
     long now = System.nanoTime();
     Known known = byEntity.get(entityId);
@@ -71,7 +69,6 @@ final class MobFaces {
     return new Face(TextureSetup.singleTexture(bound.getGlId(), false), uv[0], uv[1], uv[2], uv[3]);
   }
 
-  /** Returns the u0, v0, u1, v1 of the head's front, preferring a part named head. */
   private static float[] head(EntityModel model) {
     ModelPart first = null;
     for (ModelPart part : model.parts) {

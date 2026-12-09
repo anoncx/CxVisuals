@@ -17,7 +17,6 @@ import net.minecraft.client.gui.screen.options.LanguageOptionsScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.resource.language.I18n;
 
-/** Feeds the home page the title screen's actions, opening the vanilla screens they stand for. */
 final class TitleBridge implements TitleSource {
   private static final String LABEL = "CxVisuals";
   private static final String ELLIPSIS = "...";

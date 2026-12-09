@@ -16,7 +16,6 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.world.World;
 
-/** Runs the cinematic each frame and steers a detached camera entity along its path. */
 public final class CameraHook {
   private static final double MAX_FRAME_SECONDS = 0.25;
   private static final int MAX_FAILURES = 3;
@@ -41,7 +40,6 @@ public final class CameraHook {
 
   private CameraHook() {}
 
-  /** An entity with no body that only exists to carry the render viewpoint. */
   private static final class Camera extends Entity {
     Camera(World world) {
       super(world);
@@ -58,7 +56,6 @@ public final class CameraHook {
     protected void writeCustomDataToNbt(NbtCompound nbt) {}
   }
 
-  /** Hands the viewpoint back to the player once the cinematic stops. */
   static void tick(MinecraftClient mc) {
     if (camera != null && (mc.player == null || IdleCamera.weight <= 0.0F)) {
       release(mc);
@@ -73,7 +70,6 @@ public final class CameraHook {
     roll = 0.0F;
   }
 
-  /** Called at the start of every rendered frame, before the camera is set up. */
   public static void frame(MinecraftClient mc, float partialTicks) {
     long now = System.nanoTime();
     double dt = lastNanos == 0L ? 0.0 : Math.min((now - lastNanos) / 1.0e9, MAX_FRAME_SECONDS);

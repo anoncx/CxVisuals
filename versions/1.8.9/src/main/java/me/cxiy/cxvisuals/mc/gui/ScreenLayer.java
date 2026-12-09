@@ -7,7 +7,6 @@ import me.cxiy.cxvisuals.legacy.gpu.Target;
 import me.cxiy.cxvisuals.legacy.gpu.TextureSetup;
 import org.joml.Matrix3x2f;
 
-/** The offscreen layer a tilted or dissolving window is drawn into before it is composited. */
 public final class ScreenLayer {
   private static final Matrix3x2f IDENTITY = new Matrix3x2f();
   private static final int OPAQUE = 0xFFFFFFFF;

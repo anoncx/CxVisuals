@@ -9,7 +9,6 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL31;
 
-/** A linked shader pair, compiled from the same sources the newest version ships. */
 public final class GlProgram {
   public static final int PROJECTION = 0;
   public static final int TRANSFORMS = 1;
@@ -31,7 +30,6 @@ public final class GlProgram {
     return id;
   }
 
-  /** Compiles and links {@code shaders/core/<path>}, binding the shared uniform blocks. */
   public static GlProgram load(Identifier vertex, Identifier fragment) {
     int program = GL20.glCreateProgram();
     GL20.glAttachShader(program, compile(vertex, ".vsh", GL20.GL_VERTEX_SHADER));
@@ -54,7 +52,6 @@ public final class GlProgram {
     return linked;
   }
 
-  /** Points the named uniform block at a binding index, if the program declares it. */
   public void block(String name, int binding) {
     int index = GL31.glGetUniformBlockIndex(id, name);
     if (index != GL31.GL_INVALID_INDEX) {
@@ -62,7 +59,6 @@ public final class GlProgram {
     }
   }
 
-  /** Points the named sampler at a texture unit; the program must be in use. */
   public void sampler(String name, int unit) {
     int location = GL20.glGetUniformLocation(id, name);
     if (location >= 0) {

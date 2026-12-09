@@ -24,7 +24,6 @@ import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL20;
 
-/** Paints the chosen sky scene over every pixel the world left at the far plane. */
 public final class SkyShaders {
   private static final float CLOCK_WRAP = 3600.0F;
   private static final float LONGEST_FRAME = 0.1F;
@@ -52,7 +51,6 @@ public final class SkyShaders {
     return passes;
   }
 
-  /** Draws the sky scene; call after the world, with the world camera matrices captured. */
   public static void render() {
     if (WorldView.frame() == drawnFrame) {
       return;
@@ -176,7 +174,6 @@ public final class SkyShaders {
     }
   }
 
-  /** Keeps a zero-filled screen-sized texture; the shared shader reads it as "no geometry". */
   private static void emptyDepth(int width, int height) {
     if (zeros != null && zerosWidth == width && zerosHeight == height) {
       return;

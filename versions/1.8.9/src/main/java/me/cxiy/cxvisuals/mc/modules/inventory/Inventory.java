@@ -33,10 +33,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.Formatting;
 import org.lwjgl.input.Keyboard;
 
-/**
- * The item list and recipe browser drawn beside inventory and container screens. Container
- * previews, map previews and SkyBlock data of the modern version do not exist on 1.8.9.
- */
 public final class Inventory implements InventoryHost {
   private static final float MARGIN = 20.0F;
   private static final int MIN_COLUMNS = 2;
@@ -96,21 +92,18 @@ public final class Inventory implements InventoryHost {
     themes = new Themes(client);
   }
 
-  /** Builds the module and its screen overlay; call once while the mod initialises. */
   public static InventoryModule create(McKeyBinder keys, ClientSettings client) {
     module = new InventoryModule(keys);
     self = new Inventory(keys, module, client);
     return module;
   }
 
-  /** Builds the item data once the first world is up and fills in search text over time. */
   public static void tick(MinecraftClient mc) {
     if (self != null && module.live() && mc.world != null) {
       self.update(mc);
     }
   }
 
-  /** Resets the overlay for a freshly opened container screen. */
   public static void opened(HandledScreen screen) {
     if (self != null) {
       self.shown = screen;
@@ -122,7 +115,6 @@ public final class Inventory implements InventoryHost {
     }
   }
 
-  /** Forgets the container screen that was showing the overlay. */
   public static void closed() {
     if (self != null) {
       self.shown = null;
@@ -134,7 +126,6 @@ public final class Inventory implements InventoryHost {
     return self != null && module.live() && self.built && self.eligible(screen);
   }
 
-  /** Draws the overlay over a container screen; call after its slots, before its tooltip. */
   public static void render(
       HandledScreen screen,
       int mouseX,
@@ -149,7 +140,6 @@ public final class Inventory implements InventoryHost {
     }
   }
 
-  /** Takes the item tooltip the overlay wants drawn this frame, or null. */
   public static List<String> takeTooltip() {
     if (self == null) {
       return null;
@@ -159,37 +149,30 @@ public final class Inventory implements InventoryHost {
     return lines;
   }
 
-  /** Whether the vanilla slot tooltip should stay hidden because the overlay is under the mouse. */
   public static boolean hidesTooltip(HandledScreen screen) {
     return active(screen) && self.covering();
   }
 
-  /** Returns true when the overlay used the click. */
   public static boolean mouseClicked(HandledScreen screen, int x, int y, int button) {
     return active(screen) && self.click(x, y, button);
   }
 
-  /** Returns true when the overlay used the release. */
   public static boolean mouseReleased(HandledScreen screen, int x, int y) {
     return active(screen) && self.release(x, y);
   }
 
-  /** Returns true when the overlay used the drag. */
   public static boolean mouseDragged(HandledScreen screen, int x) {
     return active(screen) && self.drag(x);
   }
 
-  /** Returns true when the overlay used the wheel; x and y are in game GUI units. */
   public static boolean mouseScrolled(HandledScreen screen, float x, float y, float amount) {
     return active(screen) && self.scroll(x, y, amount);
   }
 
-  /** Returns true when the overlay used the key and vanilla must not see it. */
   public static boolean keyPressed(HandledScreen screen, char character, int code, Slot hovered) {
     return active(screen) && self.key(character, code, hovered);
   }
 
-  /** Whether the pointer is over the overlay, so vanilla must not show its slot tooltip. */
   private boolean covering() {
     return recipeOpen || (placed && live && explorer.contains(lastX, lastY));
   }
@@ -203,7 +186,6 @@ public final class Inventory implements InventoryHost {
         || screen instanceof CraftingTableScreen;
   }
 
-  /** Builds the item data on first use and keeps filling search text. */
   private void update(MinecraftClient mc) {
     if (!built) {
       build();
@@ -211,7 +193,6 @@ public final class Inventory implements InventoryHost {
     fillTips(mc);
   }
 
-  /** Fills the catalog and recipe book; a failure is logged and the overlay stays empty. */
   private void build() {
     built = true;
     try {
@@ -224,7 +205,6 @@ public final class Inventory implements InventoryHost {
     }
   }
 
-  /** Adds the tooltip text of a few more items to the search index each tick. */
   private void fillTips(MinecraftClient mc) {
     int size = handles.size();
     if (tipCursor >= size || mc.player == null) {
@@ -245,7 +225,6 @@ public final class Inventory implements InventoryHost {
     }
   }
 
-  /** Lays out and draws the item list and recipe overlay for this frame. */
   private void draw(
       int mouseX, int mouseY, int left, int top, int width, int height, Slot hovered) {
     Gfx gfx = Gfx.INSTANCE;
@@ -294,7 +273,6 @@ public final class Inventory implements InventoryHost {
     }
   }
 
-  /** Places the item list beside the container, slides it in and out, and draws it. */
   private void drawExplorer(
       Theme theme,
       float mx,
@@ -346,7 +324,6 @@ public final class Inventory implements InventoryHost {
     explorer.draw(canvas, theme, covered ? -1.0F : mx, covered ? -1.0F : my, dt);
   }
 
-  /** Returns the item's tooltip lines plus the key hints, or null when it cannot be built. */
   private List<String> tooltipLines(int handle) {
     MinecraftClient mc = MinecraftClient.getInstance();
     ItemStack stack = Stacks.get(handle);

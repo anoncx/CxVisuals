@@ -3,7 +3,6 @@ package me.cxiy.cxvisuals.legacy.gpu;
 import org.joml.Matrix3x2fc;
 import org.joml.Vector2f;
 
-/** A whole-unit rectangle on the interface, used for clipping. */
 public record ScreenRectangle(int left, int top, int width, int height) {
   public static ScreenRectangle empty() {
     return new ScreenRectangle(0, 0, 0, 0);
@@ -17,7 +16,6 @@ public record ScreenRectangle(int left, int top, int width, int height) {
     return top + height;
   }
 
-  /** The overlap with {@code other}, or null when they do not touch. */
   public ScreenRectangle intersection(ScreenRectangle other) {
     int x0 = Math.max(left, other.left);
     int y0 = Math.max(top, other.top);
@@ -26,7 +24,6 @@ public record ScreenRectangle(int left, int top, int width, int height) {
     return x0 < x1 && y0 < y1 ? new ScreenRectangle(x0, y0, x1 - x0, y1 - y0) : null;
   }
 
-  /** This rectangle moved by a pose that only scales and translates. */
   public ScreenRectangle transformAxisAligned(Matrix3x2fc pose) {
     Vector2f from = pose.transformPosition(left, top, new Vector2f());
     Vector2f to = pose.transformPosition(right(), bottom(), new Vector2f());
@@ -35,7 +32,6 @@ public record ScreenRectangle(int left, int top, int width, int height) {
     return new ScreenRectangle(x, y, Math.round(to.x) - x, Math.round(to.y) - y);
   }
 
-  /** The smallest rectangle around this one after {@code pose}. */
   public ScreenRectangle transformMaxBounds(Matrix3x2fc pose) {
     Vector2f corner = new Vector2f();
     float minX = Float.MAX_VALUE;

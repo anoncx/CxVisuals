@@ -13,7 +13,6 @@ import net.minecraft.util.math.Box;
 import net.minecraft.world.LightType;
 import net.minecraft.world.biome.Biome;
 
-/** Reads the block world around the camera for the particle code. */
 final class Surroundings implements Ground {
   private static final int DEPTH = 40;
   private static final long BIOME_NANOS = 250_000_000L;
@@ -27,7 +26,6 @@ final class Surroundings implements Ground {
   private boolean ceiling;
   private long biomeAt;
 
-  /** Fills {@code climate} from the world at the camera block. */
   void read(ClientWorld world, Climate climate, long now) {
     this.world = world;
     MinecraftClient mc = MinecraftClient.getInstance();
@@ -56,7 +54,6 @@ final class Surroundings implements Ground {
     climate.fogEnd = far;
   }
 
-  /** Maps a 1.8 biome display name to the modern biome id the particle code keys on. */
   private static String modern(String legacy) {
     String id = legacy.toLowerCase(Locale.ROOT).replace(' ', '_');
     return switch (id) {
@@ -70,7 +67,6 @@ final class Surroundings implements Ground {
     };
   }
 
-  /** Smoothstep of {@code t} clamped to 0..1. */
   private static float smooth(float t) {
     float clamped = Math.max(0.0F, Math.min(1.0F, t));
     return clamped * clamped * (3.0F - 2.0F * clamped);

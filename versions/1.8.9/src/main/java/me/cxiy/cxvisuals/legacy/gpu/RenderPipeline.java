@@ -1,6 +1,5 @@
 package me.cxiy.cxvisuals.legacy.gpu;
 
-/** A shader pair and its blend, built the way the newest version declares pipelines. */
 public final class RenderPipeline {
   private final Identifier vertexShader;
   private final Identifier fragmentShader;
@@ -14,17 +13,14 @@ public final class RenderPipeline {
     this.blend = blend;
   }
 
-  /** Starts an empty description. */
   public static Builder builder() {
     return new Builder();
   }
 
-  /** The blend to draw with. */
   public BlendFunction blend() {
     return blend;
   }
 
-  /** The linked program, compiled on first use; null when it does not compile. */
   public GlProgram program() {
     if (program == null && !broken) {
       try {
@@ -37,7 +33,6 @@ public final class RenderPipeline {
     return program;
   }
 
-  /** Collects the parts of a pipeline. */
   public static final class Builder {
     private Identifier vertexShader;
     private Identifier fragmentShader;

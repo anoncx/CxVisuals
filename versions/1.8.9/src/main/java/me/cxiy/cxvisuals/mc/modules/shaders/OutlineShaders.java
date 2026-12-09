@@ -26,7 +26,6 @@ import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Draws the targeted block's outline with a styled shader instead of the vanilla lines. */
 public final class OutlineShaders {
   private static final float CLOCK_WRAP = 3600.0F;
   private static final float LONGEST_FRAME = 0.1F;
@@ -55,13 +54,11 @@ public final class OutlineShaders {
     return passes;
   }
 
-  /** True while this outline stands in for the vanilla block selection lines. */
   public static boolean replaces() {
     ShadersModule module = Shaders.module();
     return !broken && module != null && module.outlineLive();
   }
 
-  /** Draws the outline; call after the world, with the world camera matrices captured. */
   public static void render() {
     if (!replaces()) {
       lastNanos = 0L;

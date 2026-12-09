@@ -10,7 +10,6 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Vertex storage and draw call shared by the world quad batches, plus colour channel helpers. */
 public final class QuadBatch {
   private static final int VERTEX = 28;
   private static final int QUAD = VERTEX * 6;
@@ -20,20 +19,14 @@ public final class QuadBatch {
   private int array;
   private int buffer;
 
-  /** Allocates room for {@code quads} quads of six vertices. */
   public QuadBatch(int quads) {
     data = ByteBuffer.allocateDirect(quads * QUAD).order(ByteOrder.nativeOrder());
   }
 
-  /** Returns the vertex buffer; callers write vertices and flip it before {@link #draw}. */
   public ByteBuffer data() {
     return data;
   }
 
-  /**
-   * Uploads the flipped vertex data and draws {@code quads} quads with {@code program}. The
-   * caller has filled {@code block}; GL state is restored afterwards.
-   */
   public void draw(GlProgram program, Uniforms block, int quads, int depthFunc) {
     GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
     int previousProgram = GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);
@@ -75,22 +68,18 @@ public final class QuadBatch {
     GL15.glBufferData(GL15.GL_ARRAY_BUFFER, data, GL15.GL_STREAM_DRAW);
   }
 
-  /** Packs a 0..1 value, clamped, into an unsigned byte. */
   public static byte unit(float value) {
     return (byte) Math.round(Math.clamp(value, 0.0F, 1.0F) * 255.0F);
   }
 
-  /** Returns the red channel of an ARGB colour as 0..1. */
   public static float red(int argb) {
     return (argb >> 16 & 0xFF) * CHANNEL;
   }
 
-  /** Returns the green channel of an ARGB colour as 0..1. */
   public static float green(int argb) {
     return (argb >> 8 & 0xFF) * CHANNEL;
   }
 
-  /** Returns the blue channel of an ARGB colour as 0..1. */
   public static float blue(int argb) {
     return (argb & 0xFF) * CHANNEL;
   }

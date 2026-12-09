@@ -1,6 +1,5 @@
 package me.cxiy.cxvisuals.legacy.gpu;
 
-/** The two vanilla pipelines the interface borrows. */
 public final class RenderPipelines {
   public static final RenderPipeline GUI_TEXTURED = textured(BlendFunction.TRANSLUCENT);
   public static final RenderPipeline GUI_TEXTURED_PREMULTIPLIED_ALPHA =

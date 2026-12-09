@@ -20,7 +20,6 @@ public final class Fullbright {
     return module;
   }
 
-  /** Brightens the freshly computed lightmap in place according to the active mode. */
   public static void apply(int[] pixels) {
     if (module == null || !module.live()) {
       return;

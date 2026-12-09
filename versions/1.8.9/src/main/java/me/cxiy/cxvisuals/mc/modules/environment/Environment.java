@@ -20,7 +20,6 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Vector3f;
 
-/** Draws weather, drifting air particles and lyrics in the world. */
 public final class Environment {
   private static final long SEED = 0x5EED_A1E5L;
   private static final float LONGEST_FRAME = 0.1F;
@@ -57,7 +56,6 @@ public final class Environment {
 
   private Environment() {}
 
-  /** Creates the module with its lyric and particle state. */
   public static EnvironmentModule create(McKeyBinder keys) {
     module = new EnvironmentModule(keys);
     world = new WorldLyrics(module);
@@ -81,12 +79,10 @@ public final class Environment {
     return airDraws;
   }
 
-  /** True while our rain stands in for the vanilla weather pass. */
   public static boolean replacesRain() {
     return module != null && module.enabled.get() && module.rain.get() && !airBroken && compiled;
   }
 
-  /** Clears particles and lyrics when no world is loaded. */
   public static void tick(MinecraftClient mc) {
     if (mc.world == null) {
       idle();
@@ -96,7 +92,6 @@ public final class Environment {
     }
   }
 
-  /** Drops the stanzas and stops asking the media hub for lyrics. */
   private static void idle() {
     if (world != null) {
       world.clear();
@@ -109,7 +104,6 @@ public final class Environment {
     }
   }
 
-  /** Draws the particles; call after the world is rendered, with the world matrices current. */
   public static void render(float tickDelta) {
     MinecraftClient mc = MinecraftClient.getInstance();
     if (module == null
@@ -130,7 +124,6 @@ public final class Environment {
     lyrics(mc, now);
   }
 
-  /** Updates and draws the air particles; turns them off for the session if drawing throws. */
   private static void air(MinecraftClient mc, float frame, long now) {
     if (airBroken) {
       return;
@@ -159,7 +152,6 @@ public final class Environment {
     }
   }
 
-  /** Updates and draws the lyric stanzas; turns them off for the session if drawing throws. */
   private static void lyrics(MinecraftClient mc, long now) {
     MediaHub hub = Media.hub();
     if (hub == null
@@ -197,7 +189,6 @@ public final class Environment {
     }
   }
 
-  /** Returns how far the view ray travels before a block stops it, and that block face's normal. */
   private static double clear(
       View view, float dx, float dy, float dz, double distance, float[] normal) {
     long now = System.nanoTime();
@@ -214,7 +205,6 @@ public final class Environment {
     return probed;
   }
 
-  /** Casts the view ray and caches where it stops and the face it hits. */
   private static void probe(View view, float dx, float dy, float dz, double distance, long now) {
     faceX = 0.0F;
     faceY = 0.0F;
@@ -241,7 +231,6 @@ public final class Environment {
     faceZ = hit.direction.getOffsetZ();
   }
 
-  /** Copies the camera position, axes and turn rate into the shared view. */
   private static void look(Entity camera, float frame) {
     VIEW.x = WorldView.x();
     VIEW.y = WorldView.y();

@@ -10,7 +10,6 @@ import me.cxiy.cxvisuals.menu.views.Shell;
 import me.cxiy.cxvisuals.menu.views.WiiHome;
 import net.minecraft.client.gui.screen.Screen;
 
-/** The custom title screen: the home page inside the shared menu shell. */
 public final class MenuScreen extends LegacyScreen {
   private static final float FROST = 22.0F;
   private static final int OPAQUE = 0xFF000000;
@@ -23,7 +22,6 @@ public final class MenuScreen extends LegacyScreen {
   private final WiiHome home;
   private float pointerScale = 1.0F;
 
-  /** Builds the screen; it has to be created on the render thread after the menu is wired up. */
   MenuScreen() {
     bridge = new TitleBridge(this);
     home =

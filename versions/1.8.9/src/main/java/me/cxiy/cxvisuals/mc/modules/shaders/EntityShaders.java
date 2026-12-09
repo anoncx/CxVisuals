@@ -33,7 +33,6 @@ import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Draws the animated entity effects: a silhouette mask, a blurred glow field, then the effect. */
 public final class EntityShaders {
   private static final int LEVELS = GlowField.LEVELS;
   private static final int CENTRES = 32;
@@ -76,12 +75,10 @@ public final class EntityShaders {
     return passes;
   }
 
-  /** True while entities are drawn into the mask, so overlays such as name tags stay out of it. */
   public static boolean masking() {
     return masking;
   }
 
-  /** Draws the effect over the picked entities; call after the world with its matrices captured. */
   public static void render() {
     ShadersModule module = Shaders.module();
     MinecraftClient mc = MinecraftClient.getInstance();
@@ -109,11 +106,6 @@ public final class EntityShaders {
         module.reachBlocks(), !module.throughWalls.get());
   }
 
-  /**
-   * Draws the effect over the first-person hand. Call right after the hand was drawn, with the
-   * hand's projection still current; {@code drawHand} must repeat the hand draw without side
-   * effects.
-   */
   public static void hand(Runnable drawHand) {
     ShadersModule module = Shaders.module();
     MinecraftClient mc = MinecraftClient.getInstance();
@@ -439,7 +431,6 @@ public final class EntityShaders {
     GL11.glScissor(BOUNDS.x(level), BOUNDS.y(level), BOUNDS.width(level), BOUNDS.height(level));
   }
 
-  /** Binds through the game's state cache so its later binds are not skipped as redundant. */
   private static void bind(int unit, int texture) {
     GlStateManager.activeTexture(GL13.GL_TEXTURE0 + unit);
     GlStateManager.bindTexture(texture);

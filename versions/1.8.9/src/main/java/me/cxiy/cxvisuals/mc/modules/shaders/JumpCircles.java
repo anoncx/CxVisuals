@@ -10,7 +10,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import org.joml.Vector3f;
 
-/** Spawns rings where players jump or land and draws them in the world. */
 public final class JumpCircles {
   private static final double REACH = 48.0;
   private static final double GROUND_LIFT = 0.02;
@@ -37,7 +36,6 @@ public final class JumpCircles {
     return CIRCLES.count();
   }
 
-  /** Watches every nearby player's feet once per tick. */
   public static void tick(MinecraftClient mc) {
     ShadersModule module = Shaders.module();
     if (broken
@@ -78,7 +76,6 @@ public final class JumpCircles {
     HOPS.end();
   }
 
-  /** Draws live rings; call after the world is rendered and before the hand. */
   public static void render(float tickDelta) {
     ShadersModule module = Shaders.module();
     MinecraftClient mc = MinecraftClient.getInstance();

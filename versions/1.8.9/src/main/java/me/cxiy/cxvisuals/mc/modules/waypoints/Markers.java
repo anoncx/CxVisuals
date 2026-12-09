@@ -31,7 +31,6 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.entity.Entity;
 import org.joml.Vector4f;
 
-/** Waypoint storage and the pins drawn over the world for them. */
 public final class Markers {
   private static final String FILE = "waypoints.json";
   private static final long MAX_FILE = 1L << 20;
@@ -87,7 +86,6 @@ public final class Markers {
     return module;
   }
 
-  /** Names the world or server the player is in, or empty when there is none. */
   public static String scope(MinecraftClient mc) {
     if (mc.world == null) {
       return "";
@@ -141,7 +139,6 @@ public final class Markers {
     return candidate;
   }
 
-  /** Adds a waypoint another player sent; false when the name or spot is refused. */
   public static boolean adopt(String name, int x, int y, int z, String dimension) {
     return waypoints.add(name, x, y, z, dimension) != null;
   }
@@ -176,7 +173,6 @@ public final class Markers {
     }
   }
 
-  /** Projects each marker onto the screen and draws the pins; call inside Gfx begin and end. */
   public static void overlay(Gfx gfx) {
     MinecraftClient mc = MinecraftClient.getInstance();
     if (module == null || Hud.module() == null || mc.world == null || !WorldView.ready()) {
@@ -274,7 +270,6 @@ public final class Markers {
     }
   }
 
-  /** Marks the online friends who share their location in this dimension. */
   private static void addFriends(
       MinecraftClient mc, HudData data, String here, Set<String> placed) {
     if (FriendsLink.module() == null || !FriendsLink.module().active()) {
@@ -300,7 +295,6 @@ public final class Markers {
     }
   }
 
-  /** Marks the members of the shared room who are in this dimension and not already marked. */
   private static void addRoomSpots(
       MinecraftClient mc, HudData data, String here, Set<String> placed) {
     for (RoomLink.Spot spot : RoomLink.spots(here)) {

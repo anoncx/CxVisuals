@@ -113,7 +113,6 @@ public abstract class InGameHudMixin {
     }
   }
 
-  /** Counts the rows vanilla will list for this objective, which skips hidden and extra scores. */
   @Unique
   private static int cxvisuals$rowCount(ScoreboardObjective objective) {
     int rows = 0;
@@ -126,10 +125,6 @@ public abstract class InGameHudMixin {
     return Math.min(rows, SCOREBOARD_ROWS);
   }
 
-  /**
-   * Vanilla fills one strip per row, then the title strip and a rule. The first row strip stands in
-   * for the whole panel, since the hook needs the panel before any text is drawn over it.
-   */
   @Redirect(method = "renderScoreboardObjective", at = @At(value = "INVOKE", target = FILL))
   private void cxvisuals$scoreboardFill(int x0, int y0, int x1, int y1, int color) {
     if (cxvisuals$scoreboardFills++ == 0) {

@@ -17,7 +17,6 @@ import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.resource.language.I18n;
 import net.minecraft.world.level.storage.LevelSummary;
 
-/** The saved worlds of the vanilla world list; picks go through the vanilla list. */
 final class WorldItems implements ItemList {
   private static final String SEPARATOR = "  ·  ";
 

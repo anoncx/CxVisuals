@@ -25,7 +25,6 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Draws the lyric stanzas as distance-field glyph quads floating in the world. */
 final class WorldTextRenderer {
   static final FontStyle STYLE = FontStyle.TITLE;
 
@@ -56,7 +55,6 @@ final class WorldTextRenderer {
 
   private WorldTextRenderer() {}
 
-  /** Compiles the shader once; false when it does not build on this driver. */
   static boolean usable() {
     if (program != null) {
       return true;
@@ -71,7 +69,6 @@ final class WorldTextRenderer {
     }
   }
 
-  /** Frees the vertex buffer, for when drawing is switched off after a failure. */
   static void release() {
     if (buffer != 0) {
       GL15.glDeleteBuffers(buffer);
@@ -81,7 +78,6 @@ final class WorldTextRenderer {
     }
   }
 
-  /** Draws the live stanzas into the current framebuffer; returns the glyph quad count. */
   static int draw(
       Matrix4fc viewRotation,
       Matrix4fc projection,
@@ -136,7 +132,6 @@ final class WorldTextRenderer {
     return quads;
   }
 
-  /** Sets the draw state, draws each glyph page and restores the state it changed. */
   private static void submit(
       Matrix4fc viewRotation, Matrix4fc projection, boolean occlude, int pages) {
     PROJECTION.reset().mat4(projection);
@@ -181,7 +176,6 @@ final class WorldTextRenderer {
     GL11.glPopAttrib();
   }
 
-  /** Creates the vertex array on first use and streams the collected quads into it. */
   private static void upload() {
     if (array == 0) {
       array = GL30.glGenVertexArrays();
@@ -202,7 +196,6 @@ final class WorldTextRenderer {
     GL15.glBufferData(GL15.GL_ARRAY_BUFFER, DATA, GL15.GL_STREAM_DRAW);
   }
 
-  /** Appends the quads of one stanza that sit on this glyph page; returns the new quad count. */
   private static int stanza(
       Stanza s,
       FontFace face,
@@ -294,7 +287,6 @@ final class WorldTextRenderer {
     return quads;
   }
 
-  /** Appends one glyph as two triangles, rotated by the stanza roll and set in its plane. */
   private static void quad(
       Stanza s,
       float baseX,
@@ -326,7 +318,6 @@ final class WorldTextRenderer {
     vertex(s, baseX, baseY, baseZ, cos, sin, scale, right, top, u1, v0, tone, alpha, erosion, seed);
   }
 
-  /** Writes one vertex: camera-relative position, tone and alpha, glyph uv, erosion and seed. */
   private static void vertex(
       Stanza s,
       float baseX,

@@ -8,7 +8,6 @@ import net.minecraft.client.gui.screen.Screen;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
-/** Routes the mouse and keyboard of a themed vanilla screen to the menu shell. */
 public final class MenuInput {
   private static final float NOTCH = 120.0F;
   private static final int PRIMARY = 0;
@@ -19,10 +18,6 @@ public final class MenuInput {
 
   private MenuInput() {}
 
-  /**
-   * Drains this tick's input events for a themed screen. Returns false when the screen is not
-   * themed and its own input handling should run.
-   */
   public static boolean handle(Screen screen) {
     Skins.Skin skin = Skins.of(screen);
     if (skin == null || skin.kind != Skins.Kind.NATIVE) {

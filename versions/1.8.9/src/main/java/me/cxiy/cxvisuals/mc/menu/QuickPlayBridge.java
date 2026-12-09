@@ -30,7 +30,6 @@ import net.minecraft.client.network.ServerInfo;
 import net.minecraft.client.option.ServerList;
 import net.minecraft.world.level.storage.LevelSummary;
 
-/** Lists the latest worlds and saved servers for the home page, with pings and thumbnails. */
 final class QuickPlayBridge implements QuickPlay {
   private static final int MOST_WORLDS = 3;
   private static final int MOST_SERVERS = 6;
@@ -60,7 +59,6 @@ final class QuickPlayBridge implements QuickPlay {
   private long refreshed;
   private boolean ever;
 
-  /** A saved server with its ping state; the pinger threads write the info, the menu reads it. */
   private static final class Host {
     final ServerInfo info;
     final long started = System.nanoTime();
@@ -73,7 +71,6 @@ final class QuickPlayBridge implements QuickPlay {
     }
   }
 
-  /** Rereads worlds and servers unless they were read in the last few seconds. */
   void refresh() {
     long now = System.nanoTime();
     if (ever && now - refreshed < FRESH_NANOS) {
@@ -86,12 +83,10 @@ final class QuickPlayBridge implements QuickPlay {
     readWorlds(mc);
   }
 
-  /** Delivers ping replies to the server entries; call every frame while the menu is open. */
   void tick() {
     pinger.tick();
   }
 
-  /** Drops the open ping connections when the menu closes. */
   void rest() {
     pinger.cancel();
   }
@@ -173,7 +168,6 @@ final class QuickPlayBridge implements QuickPlay {
     }
   }
 
-  /** Reads a world's icon.png, or null when it is missing, too large or unreadable. */
   static byte[] worldIcon(MinecraftClient mc, LevelSummary level) {
     Path file =
         mc.runDirectory.toPath().resolve("saves").resolve(level.getFileName()).resolve("icon.png");

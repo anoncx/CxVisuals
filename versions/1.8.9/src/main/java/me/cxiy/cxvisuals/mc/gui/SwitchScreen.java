@@ -7,7 +7,6 @@ import me.cxiy.cxvisuals.legacy.gpu.Gfx;
 import me.cxiy.cxvisuals.mc.menu.MenuStage;
 import net.minecraft.client.gui.screen.Screen;
 
-/** The screen shown while a linked account is switched in before joining a server. */
 public final class SwitchScreen extends LegacyScreen {
   private static final float FROST = 22.0F;
   private static final int OPAQUE = 0xFF000000;

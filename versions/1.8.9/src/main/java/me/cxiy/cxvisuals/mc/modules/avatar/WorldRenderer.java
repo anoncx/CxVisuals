@@ -18,7 +18,6 @@ import org.joml.Matrix4f;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
-/** Poses a baked avatar and draws it where the vanilla player model would be. */
 final class WorldRenderer {
   private static final float SAME_FRAME = 0.002F;
   private static final float LONGEST_FRAME = 0.1F;
@@ -153,15 +152,10 @@ final class WorldRenderer {
     }
   }
 
-  /** Switches the animation clips the avatar plays. */
   void clips(ClipMap map) {
     animator.clips(ClipSet.of(avatar.clips, map));
   }
 
-  /**
-   * Draws the avatar at the current matrix, which must stand at the player's feet facing along the
-   * body yaw. Changes GL state the vanilla renderer sets up again for the next entity.
-   */
   void draw(
       PlayerEntity player, float tickDelta, Tune tune, double motionScale, boolean squash) {
     long now = System.nanoTime();
@@ -212,7 +206,6 @@ final class WorldRenderer {
     return alpha << 24 | red << 16 | green << 8 | blue;
   }
 
-  /** Copies the player's animation inputs; remote players have no velocity, so it is derived. */
   private void fill(PlayerEntity player, float tickDelta) {
     boolean own = player == MinecraftClient.getInstance().player;
     double vx = own ? player.velocityX : player.x - player.prevX;

@@ -16,7 +16,6 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** An avatar's geometry and textures on the GPU, with the idle animation that previews play. */
 final class PreviewMesh implements AutoCloseable {
   private static final int STRIDE = 44;
   private static final int PIXEL_ART = 128;
@@ -126,7 +125,6 @@ final class PreviewMesh implements AutoCloseable {
     }
   }
 
-  /** Steps and returns the idle pose, or the audition pose when one was asked for. */
   Animator animate(long frame, boolean clips, int request) {
     if (request < 0) {
       if (frame != animatedFrame) {

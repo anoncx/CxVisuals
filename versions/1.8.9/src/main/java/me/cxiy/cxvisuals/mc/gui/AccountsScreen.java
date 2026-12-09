@@ -7,7 +7,6 @@ import me.cxiy.cxvisuals.legacy.gpu.Gfx;
 import me.cxiy.cxvisuals.mc.menu.MenuStage;
 import net.minecraft.client.gui.screen.Screen;
 
-/** The account switcher, drawn with the shared interface code. */
 public final class AccountsScreen extends LegacyScreen {
   private static final float FROST = 22.0F;
   private static final int OPAQUE = 0xFF000000;

@@ -55,14 +55,12 @@ public final class Hands {
     return module != null && module.enabled.get();
   }
 
-  /** Moves the held item to the view's resting place; call before the vanilla offsets. */
   public static void position() {
     if (active()) {
       module.main.position(SINK, 1);
     }
   }
 
-  /** Orients the held item and applies the idle spin; call just before it is drawn. */
   public static void item() {
     if (!active()) {
       return;
@@ -74,12 +72,10 @@ public final class Hands {
     }
   }
 
-  /** Whether the chosen swing animation replaces the vanilla swing motion. */
   public static boolean replacesSwing() {
     return active() && module.animation.get().replacesVanilla();
   }
 
-  /** Applies the chosen swing animation for the given swing progress. */
   public static void swing(float attack) {
     module.animation.get().apply(SINK, attack, 1, module.intensity.get().floatValue());
   }

@@ -189,24 +189,20 @@ public final class CxVisualsClient implements ClientModInitializer {
     MinecraftClient.getInstance().setScreen(new ModulesScreen(instance.view));
   }
 
-  /** Opens the settings window over {@code parent}, which it returns to when closed. */
   public static void openSettings(Screen parent) {
     MinecraftClient.getInstance().setScreen(new ModulesScreen(instance.view, parent));
   }
 
-  /** Runs once the game has finished starting. */
   public static void started() {
     McCanvas.prewarm();
   }
 
-  /** Runs at the end of every client tick. */
   public static void ticked(MinecraftClient mc) {
     if (instance != null) {
       instance.tick(mc);
     }
   }
 
-  /** Runs when the game is closing. */
   public static void stopping() {
     if (instance != null) {
       MenuStage.savePlaytime();

@@ -13,14 +13,12 @@ import me.cxiy.cxvisuals.core.i18n.Lang;
 import me.cxiy.cxvisuals.mc.CxVisualsClient;
 import me.cxiy.cxvisuals.modules.avatar.format.ModelFormats;
 
-/** Opens the system file picker on its own thread and hands the chosen models to the library. */
 final class Importer {
   private static final String TITLE = Lang.key("Import avatar");
   private static final AtomicBoolean OPEN = new AtomicBoolean();
 
   private Importer() {}
 
-  /** Opens the picker unless one is already showing. */
   static void open() {
     if (!OPEN.compareAndSet(false, true)) {
       return;

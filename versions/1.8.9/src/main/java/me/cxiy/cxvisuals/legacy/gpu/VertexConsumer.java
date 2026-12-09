@@ -2,7 +2,6 @@ package me.cxiy.cxvisuals.legacy.gpu;
 
 import org.joml.Matrix3x2fc;
 
-/** Receives vertices: a position first, then its attributes in any order. */
 public interface VertexConsumer {
   VertexConsumer addVertex(float x, float y, float z);
 

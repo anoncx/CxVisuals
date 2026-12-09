@@ -9,7 +9,6 @@ import net.minecraft.client.sound.AbstractSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
 import net.minecraft.util.Identifier;
 
-/** Plays the shared interface cues and vanilla sounds as UI feedback. */
 public final class UiSounds {
   private static final float FULL = 100.0F;
   private static final float STEP_SHARE = 0.55F;
@@ -44,12 +43,10 @@ public final class UiSounds {
     play(sound, volume, pitch);
   }
 
-  /** Plays a non-positional UI sound at the given volume and pitch. */
   public static void play(Identifier sound, float volume, float pitch) {
     MinecraftClient.getInstance().getSoundManager().play(new UiSound(sound, volume, pitch));
   }
 
-  /** Plays a vanilla sound event as UI feedback. */
   public static void vanilla(String event, float pitch) {
     play(new Identifier(event), 1.0F, pitch);
   }

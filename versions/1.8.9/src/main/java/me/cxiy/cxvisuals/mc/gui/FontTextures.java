@@ -16,7 +16,6 @@ final class FontTextures {
   private final int[] pixels = new int[GlyphAtlas.PAGE_SIZE * GlyphAtlas.PAGE_SIZE];
   private int pairedWith;
 
-  /** The glyph page together with the backdrop, for text that reads what is behind it. */
   TextureSetup paired(int page, int backdrop) {
     if (backdrop != pairedWith) {
       pairedWith = backdrop;

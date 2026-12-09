@@ -15,9 +15,7 @@ import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Draws one corpse into its own target, then composites it over the scene with the fate shader. */
 final class CorpseLayer {
-  /** Everything the composite shader needs to know about one corpse. */
   static final class Look {
     final Matrix4f unproject = new Matrix4f();
     float originX;
@@ -47,7 +45,6 @@ final class CorpseLayer {
 
   private CorpseLayer() {}
 
-  /** Compiles the composite shader once; false when it does not build on this driver. */
   static boolean compiles() {
     if (program != null) {
       return true;
@@ -71,7 +68,6 @@ final class CorpseLayer {
     }
   }
 
-  /** Copies the main target's depth once per frame so every corpse composites against it. */
   static void snapshot(int mainFramebuffer, int width, int height) {
     SCENE.size(width, height);
     BODY.size(width, height);
@@ -83,7 +79,6 @@ final class CorpseLayer {
     GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, previous);
   }
 
-  /** Binds the cleared body target for the caller to draw the corpse into. */
   static void beginBody(ScreenBounds bounds, int width, int height) {
     GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, BODY.framebuffer());
     GL11.glViewport(0, 0, width, height);
@@ -96,7 +91,6 @@ final class CorpseLayer {
     GL11.glDisable(GL11.GL_SCISSOR_TEST);
   }
 
-  /** Composites the body target over the scene inside {@code bounds}. */
   static void composite(
       int mainFramebuffer, int width, int height, ScreenBounds bounds, Look look) {
     BLOCK
@@ -151,7 +145,6 @@ final class CorpseLayer {
     GL11.glPopAttrib();
   }
 
-  /** Binds through the game's state cache so its later binds are not skipped as redundant. */
   private static void bind(int unit, int texture) {
     GlStateManager.activeTexture(GL13.GL_TEXTURE0 + unit);
     GlStateManager.bindTexture(texture);

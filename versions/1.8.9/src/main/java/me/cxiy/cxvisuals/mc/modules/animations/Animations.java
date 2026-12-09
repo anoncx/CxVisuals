@@ -16,7 +16,6 @@ import net.minecraft.entity.player.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 
-/** Hotbar selector glide, slot bounces, screen open motion and teleport glides. */
 public final class Animations {
   private static final float MAX_FRAME_SECONDS = 0.1F;
   private static final int HOTBAR = 9;
@@ -66,7 +65,6 @@ public final class Animations {
     return module != null && module.enabled.get();
   }
 
-  /** Advances every animation by the time since the last rendered frame. */
   public static void frame() {
     long now = System.nanoTime();
     dt = lastNanos == 0L ? 0.0F : Math.min((now - lastNanos) / 1.0e9F, MAX_FRAME_SECONDS);
@@ -100,7 +98,6 @@ public final class Animations {
     primed = true;
   }
 
-  /** Horizontal offset of the selector frame from its resting slot, in GUI pixels. */
   public static float selectorShift() {
     ClientPlayerEntity player = MinecraftClient.getInstance().player;
     return on() && player != null
@@ -108,7 +105,6 @@ public final class Animations {
         : 0.0F;
   }
 
-  /** Pushes a scale about the slot's item centre while it bounces; pair with {@link #slotEnd}. */
   public static boolean slotBegin(int slot, int x, int y) {
     float scale = on() && slot >= 0 && slot < HOTBAR ? BOUNCE[slot].scale(BOUNCE_AMOUNT) : 1.0F;
     if (scale == 1.0F) {
@@ -129,7 +125,6 @@ public final class Animations {
     return TELEPORT;
   }
 
-  /** ARGB of the black veil a fading teleport draws over the screen, or 0 when none. */
   public static int veil() {
     float veil = TELEPORT.veil();
     return veil > VEIL_MIN ? Math.round(veil * 255.0F) << 24 : 0;
@@ -175,7 +170,6 @@ public final class Animations {
     }
   }
 
-  /** Starts the open motion for a screen about to render; pair with {@link #screenEnd}. */
   public static void screenBegin(Screen screen) {
     if (openPushed) {
       return;

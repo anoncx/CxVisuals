@@ -15,11 +15,6 @@ import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 import org.lwjgl.opengl.GL33;
 
-/**
- * Draws interface geometry in submission order on top of whatever the game has drawn. Units are
- * the game's scaled interface units. Call {@link #end} after {@link #begin}, or nothing reaches the
- * screen and the pose stack stays open.
- */
 public final class Gfx {
   public static final Gfx INSTANCE = new Gfx();
 
@@ -50,7 +45,6 @@ public final class Gfx {
 
   private Gfx() {}
 
-  /** Runs before every batch, for uploads the batch depends on. */
   public void beforeDraw(Runnable task) {
     beforeDraw = task;
   }
@@ -79,7 +73,6 @@ public final class Gfx {
     return scale;
   }
 
-  /** Starts a frame of drawing; calls may nest. */
   public void begin() {
     if (depth++ > 0) {
       return;
@@ -114,12 +107,10 @@ public final class Gfx {
         .integer(0);
   }
 
-  /** Binds the shared per-frame uniforms for a custom full-screen pass drawn inside begin and end. */
   public void bindGlobals() {
     globals.bind(GlProgram.GLOBALS);
   }
 
-  /** Starts the pose from the game's own transform, so drawing follows moved HUD parts. */
   private void inherit() {
     matrix.clear();
     GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, matrix);
@@ -132,7 +123,6 @@ public final class Gfx {
     }
   }
 
-  /** Draws with {@code warp} applied after the pose, or flat again when {@code warp} is null. */
   public void tilt(Matrix4fc warp) {
     flush();
     upload(warp == null ? ortho : new Matrix4f(ortho).mul(warp));
@@ -155,7 +145,6 @@ public final class Gfx {
     state.buildVertices(mesh);
   }
 
-  /** Draws what has been submitted so far, leaving the game's GL state as it was. */
   public void flush() {
     if (mesh.isEmpty()) {
       pipeline = null;
@@ -248,10 +237,6 @@ public final class Gfx {
     return samplers[index];
   }
 
-  /**
-   * Runs fixed-function game drawing (items, vanilla text) under the current pose and tilt. The
-   * game's matrices are restored afterwards.
-   */
   public void vanilla(Runnable draw) {
     flush();
     GlStateManager.matrixMode(GL11.GL_PROJECTION);
@@ -280,7 +265,6 @@ public final class Gfx {
     GlStateManager.multiMatrix(matrix);
   }
 
-  /** Sends further drawing into {@code target}, cleared to transparent; returns the old target. */
   public int redirect(Target target) {
     flush();
     target.size(frameWidth, frameHeight);

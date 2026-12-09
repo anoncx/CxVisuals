@@ -5,7 +5,6 @@ import me.cxiy.cxvisuals.legacy.gpu.Target;
 import me.cxiy.cxvisuals.legacy.gpu.TextureSetup;
 import org.lwjgl.opengl.GL11;
 
-/** A copy of the world as it was before the interface, for glass and adaptive text. */
 public final class Backdrop {
   private static final int RELAXED_INTERVAL = 3;
 
@@ -43,7 +42,6 @@ public final class Backdrop {
     return TARGET.color();
   }
 
-  /** Called once per frame before any interface is drawn. */
   public static void captureIfRequested() {
     boolean due = requested;
     if (relaxed && !due) {

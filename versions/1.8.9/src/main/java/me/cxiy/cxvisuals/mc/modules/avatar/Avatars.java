@@ -277,7 +277,6 @@ public final class Avatars {
     }
   }
 
-  /** Tells whether an avatar would replace this player's body, so callers can skip GL setup. */
   public static boolean wants(PlayerEntity player) {
     MinecraftClient mc = MinecraftClient.getInstance();
     if (broken || module == null || mc.player == null || player.isSpectator()) {
@@ -289,10 +288,6 @@ public final class Avatars {
     return remotes.containsKey(player.getUuid().toString().toLowerCase(Locale.ROOT));
   }
 
-  /**
-   * Draws the avatar for this player in place of the vanilla body, at the current matrix.
-   * Returns true when it did, so the caller drops the vanilla model and layers.
-   */
   public static boolean draw(PlayerEntity player, float tickDelta) {
     replacing = false;
     if (broken || module == null || player.isSpectator()) {

@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import org.lwjgl.input.Keyboard;
 
-/** Translates between LWJGL 2 key codes and the codes the shared code and configs use. */
 public final class Keys {
   private static final Map<Integer, Integer> TO_LIB = new HashMap<>();
   private static final Map<Integer, Integer> TO_VANILLA = new HashMap<>();
@@ -55,7 +54,6 @@ public final class Keys {
     TO_VANILLA.put(lib, vanilla);
   }
 
-  /** The shared code for an LWJGL key; unknown keys are offset so they never collide. */
   public static int lib(int vanilla) {
     if (vanilla == Keyboard.KEY_NONE) {
       return -1;
@@ -64,7 +62,6 @@ public final class Keys {
     return lib != null ? lib : 1000 + vanilla;
   }
 
-  /** The LWJGL code for a shared key code; mouse buttons stay as the game stores them. */
   public static int vanilla(int lib) {
     if (lib < 0) {
       return lib <= MOUSE_OFFSET ? lib : Keyboard.KEY_NONE;

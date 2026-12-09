@@ -17,7 +17,6 @@ import net.minecraft.client.gui.widget.ServerEntry;
 import net.minecraft.client.network.ServerInfo;
 import net.minecraft.client.resource.language.I18n;
 
-/** The saved and LAN servers of the vanilla server list; vanilla pings them while it draws. */
 final class ServerItems implements ItemList {
   private static final long PINGING = -2L;
   private static final int GAME_PROTOCOL = 47;
@@ -71,7 +70,6 @@ final class ServerItems implements ItemList {
     }
   }
 
-  /** Decodes the base64 icon the server list stores (no data URI prefix); null if absent or bad. */
   static byte[] decode(String icon) {
     if (icon == null) {
       return null;
@@ -83,7 +81,6 @@ final class ServerItems implements ItemList {
     }
   }
 
-  /** Signal bars for a ping in milliseconds; zero for a negative ping. */
   static int bars(long ping) {
     if (ping < 0L) {
       return 0;

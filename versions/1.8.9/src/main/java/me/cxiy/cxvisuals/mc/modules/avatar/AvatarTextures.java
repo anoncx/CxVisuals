@@ -12,7 +12,6 @@ import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.client.texture.TextureManager;
 import net.minecraft.util.Identifier;
 
-/** Uploads an avatar's baked textures as dynamic textures and frees them again. */
 final class AvatarTextures {
   static final Identifier WHITE = new Identifier(CxVisualsClient.MOD_ID, "avatar/white");
 
@@ -21,7 +20,6 @@ final class AvatarTextures {
   private final List<Identifier> owned = new ArrayList<>();
   private Identifier[] ids = new Identifier[0];
 
-  /** Replaces the held textures with the avatar's, registered under {@code key}. */
   Identifier[] bind(String key, BakedAvatar avatar) {
     release();
     TextureManager manager = MinecraftClient.getInstance().getTextureManager();
@@ -40,7 +38,6 @@ final class AvatarTextures {
     return index >= 0 && index < ids.length ? ids[index] : WHITE;
   }
 
-  /** Deletes the GL textures and drops their TextureManager entries, which has no remove. */
   void release() {
     if (owned.isEmpty()) {
       return;

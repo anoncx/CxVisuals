@@ -25,7 +25,6 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Collects the air particles as quads and draws them into the world with the shared shader. */
 final class ParticleRenderer implements Sink {
   private static final int MAX_QUADS =
       Field.CAPACITY
@@ -50,7 +49,6 @@ final class ParticleRenderer implements Sink {
   private int buffer;
   private int quads;
 
-  /** Compiles the shader once; false when it does not build on this driver. */
   static boolean usable() {
     if (program != null) {
       return true;
@@ -65,7 +63,6 @@ final class ParticleRenderer implements Sink {
     }
   }
 
-  /** Emits and draws the particles into the current framebuffer; returns the quad count. */
   int draw(
       Matrix4fc viewRotation,
       Matrix4fc projectionMatrix,
@@ -107,7 +104,6 @@ final class ParticleRenderer implements Sink {
     return quads;
   }
 
-  /** Creates the vertex array on first use and streams the collected quads into it. */
   private void upload() {
     if (array == 0) {
       array = GL30.glGenVertexArrays();
@@ -163,7 +159,6 @@ final class ParticleRenderer implements Sink {
     quads++;
   }
 
-  /** Writes one vertex: position, colour, quad corner and look/seed shorts. */
   private void vertex(
       float x,
       float y,

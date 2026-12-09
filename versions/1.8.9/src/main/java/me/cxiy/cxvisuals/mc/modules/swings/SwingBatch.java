@@ -16,7 +16,6 @@ import me.cxiy.cxvisuals.modules.swings.SwingSink;
 import org.joml.Matrix4fc;
 import org.lwjgl.opengl.GL11;
 
-/** Collects trail quads and draws them with the shared swing shader. */
 final class SwingBatch implements SwingSink {
   private static final float CLOCK_WRAP = 3600.0F;
   private static GlProgram program;
@@ -26,7 +25,6 @@ final class SwingBatch implements SwingSink {
   private final Uniforms block = new Uniforms(64 + 16 * 3);
   private int quads;
 
-  /** Compiles the shader once; false when it does not build on this driver. */
   static boolean compiles() {
     if (program != null) {
       return true;
@@ -55,7 +53,6 @@ final class SwingBatch implements SwingSink {
     return quads;
   }
 
-  /** Draws the collected quads into the current framebuffer, depth tested without depth writes. */
   void draw(
       Matrix4fc viewProjection,
       int first,

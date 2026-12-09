@@ -24,7 +24,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.chunk.Chunk;
 
-/** Records the loaded world into a new save: chunks, tile entities, and chests you opened. */
 public final class Downloads {
   private static final int NAME_LIMIT = 48;
   private static final int CHEST = 27;
@@ -48,7 +47,6 @@ public final class Downloads {
 
   private Downloads() {}
 
-  /** Creates the module and wires the panel buttons to the recorder. */
   public static DownloadModule create(McKeyBinder keys) {
     module = new DownloadModule(keys);
     recording = module.recording;
@@ -82,7 +80,6 @@ public final class Downloads {
     return module;
   }
 
-  /** Saves the loaded chunks inside the area in one go; false when nothing could start. */
   public static boolean area(int minChunkX, int minChunkZ, int maxChunkX, int maxChunkZ) {
     if (module == null || !module.live() || writer != null) {
       return false;
@@ -91,7 +88,6 @@ public final class Downloads {
     return true;
   }
 
-  /** Called when the server drops a chunk, so a recording keeps its last state. */
   public static void unloading(ClientWorld world, int x, int z) {
     Chunk chunk = world.getChunk(x, z);
     if (!chunk.isEmpty()) {
@@ -99,7 +95,6 @@ public final class Downloads {
     }
   }
 
-  /** Handles the record key, scans for new chunks and watches opened containers. */
   public static void tick(MinecraftClient mc) {
     if (module == null) {
       return;
@@ -211,7 +206,6 @@ public final class Downloads {
         ok -> mc.execute(() -> finished(done, ok)));
   }
 
-  /** Publishes the save result; returns Void because the 1.8.9 client queues Callables. */
   private static Void finished(WorldWriter done, boolean ok) {
     recording.chunks(done.written());
     recording.bytes(done.bytes());

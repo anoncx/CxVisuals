@@ -4,7 +4,6 @@ import me.cxiy.cxvisuals.gui.hud.HudEditor;
 import me.cxiy.cxvisuals.legacy.gpu.Gfx;
 import me.cxiy.cxvisuals.mc.modules.hud.Hud;
 
-/** The HUD layout editor, drawn over the live world. */
 public final class HudEditorScreen extends LegacyScreen {
   private final HudEditor editor;
   private final McCanvas canvas = new McCanvas();

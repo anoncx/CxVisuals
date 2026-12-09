@@ -18,7 +18,6 @@ import me.cxiy.cxvisuals.modules.environment.View;
 import org.joml.Matrix4fc;
 import org.lwjgl.opengl.GL11;
 
-/** Collects the particle quads around corpses and draws them with the death effect shader. */
 final class DeathBatch implements FxSink {
   private static final float SIZE_UNITS = 1000.0F;
 
@@ -30,7 +29,6 @@ final class DeathBatch implements FxSink {
   private final ByteBuffer data = batch.data();
   private int quads;
 
-  /** Compiles the particle shader once; false when it does not build on this driver. */
   static boolean compiles() {
     if (program != null) {
       return true;
@@ -53,7 +51,6 @@ final class DeathBatch implements FxSink {
     return quads;
   }
 
-  /** Draws the built quads, depth tested against the scene but not written. */
   void draw(Matrix4fc viewProjection, int first, int second, float intensity, float clock) {
     block
         .reset()

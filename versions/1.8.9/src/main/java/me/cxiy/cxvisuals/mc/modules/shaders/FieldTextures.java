@@ -8,7 +8,6 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL30;
 
-/** The half-float mip chain the glow field is blurred through, one texture per level. */
 final class FieldTextures {
   private static final int LEVELS = GlowField.LEVELS;
 
@@ -19,7 +18,6 @@ final class FieldTextures {
   private int width;
   private int height;
 
-  /** Recreates every level when the screen size changed; contents are lost then. */
   void size(int w, int h) {
     if (downTexture[1] != 0 && w == width && h == height) {
       return;

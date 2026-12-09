@@ -14,7 +14,6 @@ import net.minecraft.client.gui.widget.OptionSliderWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.resource.language.I18n;
 
-/** A vanilla button, slider or text field seen as a themed control. */
 final class WidgetControl implements Control {
   private static final String SEPARATOR = ": ";
   private static final String ELLIPSIS = "...";
@@ -45,7 +44,6 @@ final class WidgetControl implements Control {
     this.leads = leads;
   }
 
-  /** Wraps a visible button; the kind follows the widget type and the shape of its label. */
   static WidgetControl of(Screen screen, ButtonWidget button, boolean leads) {
     Kind kind = Kind.BUTTON;
     if (button instanceof OptionSliderWidget || button instanceof SoundSliderAccessor) {
@@ -59,7 +57,6 @@ final class WidgetControl implements Control {
     return new WidgetControl(screen, button, null, null, null, kind, leads);
   }
 
-  /** Wraps a text field; {@code peers} are all the screen's fields, so editing can focus one. */
   static WidgetControl of(
       Screen screen, TextFieldWidget field, List<TextFieldWidget> peers, String caption) {
     return new WidgetControl(screen, null, field, peers, caption, Kind.TEXT, false);
@@ -156,10 +153,6 @@ final class WidgetControl implements Control {
     return field == null ? "" : field.getText();
   }
 
-  /**
-   * Sets the field, then lets the screen run its own key handling with that field focused so
-   * its derived state (enabled buttons, folder names) follows the text.
-   */
   @Override
   public void text(String next) {
     if (field == null || next.equals(field.getText())) {

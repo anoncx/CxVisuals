@@ -805,7 +805,6 @@ public final class FriendsLink {
     }
   }
 
-  /** Draws the friend toasts over the in-game HUD; call once per frame after the HUD. */
   public static void overlay(Gfx gfx) {
     if (module == null || Hud.live() || toasts().size() == 0) {
       frameNanos = 0L;
@@ -830,7 +829,6 @@ public final class FriendsLink {
     CANVAS.end();
   }
 
-  /** Tells whether {@code server} is host, host:port, [v6] or [v6]:port with a port of 1 to 65535. */
   private static boolean validAddress(String server) {
     Matcher match = ADDRESS.matcher(server);
     if (!match.matches()) {

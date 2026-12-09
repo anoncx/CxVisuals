@@ -9,7 +9,6 @@ import net.minecraft.screen.PlayerScreenHandler;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.text.LiteralText;
 
-/** Moves a recipe's ingredients from the inventory into the crafting grid with slot clicks. */
 final class Filler {
   private static final int RESULT = 0;
   private static final int INVENTORY_GRID = 2;
@@ -21,7 +20,6 @@ final class Filler {
 
   private Filler() {}
 
-  /** Whether the recipe is a crafting recipe that fits the open handler's grid. */
   static boolean supports(ScreenHandler handler, Recipe recipe) {
     if (recipe.kind() != Kind.CRAFT) {
       return false;
@@ -37,7 +35,6 @@ final class Filler {
     return handler instanceof CraftingScreenHandler ? TABLE_GRID : 0;
   }
 
-  /** Clears the grid and fills it from the inventory, or reports missing ingredients and stops. */
   static void fill(MinecraftClient mc, ScreenHandler handler, Recipe recipe) {
     int grid = gridWidth(handler);
     if (grid == 0 || mc.interactionManager == null || mc.player == null) {

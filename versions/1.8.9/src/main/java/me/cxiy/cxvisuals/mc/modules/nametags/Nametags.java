@@ -20,7 +20,6 @@ import org.joml.Vector4f;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
-/** Replaces the game's name labels with the mod's plate and text, drawn over the finished frame. */
 public final class Nametags {
   private static final FontStyle STYLE = FontStyle.LABEL;
   private static final int MAX_TAGS = 128;
@@ -57,10 +56,6 @@ public final class Nametags {
     return module != null && module.showsSelf();
   }
 
-  /**
-   * Records a label for this frame from inside the world pass, where the camera matrices are
-   * loaded; returns true when the game's own label should be skipped.
-   */
   public static boolean capture(Entity entity, String name, double x, double y, double z) {
     if (module == null || !module.enabled.get()) {
       return false;
@@ -107,7 +102,6 @@ public final class Nametags {
     into.set(MATRIX);
   }
 
-  /** Draws the recorded labels and clears them; call once per frame inside Gfx begin/end. */
   public static void overlay(Gfx gfx) {
     if (TAGS.isEmpty() || tagFrame != WorldView.frame()) {
       TAGS.clear();

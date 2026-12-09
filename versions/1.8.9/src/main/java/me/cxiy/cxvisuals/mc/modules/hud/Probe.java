@@ -21,7 +21,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 
-/** Gathers the numbers the HUD elements display, once per frame or tick. */
 public final class Probe {
   private static final ItemStack[] GEAR = new ItemStack[HudData.SLOTS];
   private static final int CLICK_RING = 64;
@@ -69,7 +68,6 @@ public final class Probe {
 
   private Probe() {}
 
-  /** Records one click of the given button (0 left, 1 right) for the CPS counters. */
   public static void click(int button) {
     if (button < 0 || button > 1) {
       return;
@@ -78,7 +76,6 @@ public final class Probe {
     CLICK_HEAD[button] = (CLICK_HEAD[button] + 1) % CLICK_RING;
   }
 
-  /** Feeds a server time packet into the TPS estimate. */
   public static void serverTime(long gameTime) {
     long now = System.nanoTime();
     if (serverNanos != 0L) {

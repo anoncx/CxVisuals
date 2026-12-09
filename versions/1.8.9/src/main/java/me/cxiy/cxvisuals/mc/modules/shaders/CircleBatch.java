@@ -20,7 +20,6 @@ import me.cxiy.cxvisuals.modules.shaders.circles.Contour;
 import org.joml.Matrix4fc;
 import org.lwjgl.opengl.GL11;
 
-/** Collects the jump circle quads and draws them with the shared circle shader. */
 final class CircleBatch implements CircleSink {
   private static final float CLOCK_WRAP = 3600.0F;
   private static final float RADIUS_UNITS = 1000.0F;
@@ -36,7 +35,6 @@ final class CircleBatch implements CircleSink {
   private Contour traced;
   private int quads;
 
-  /** Compiles the shader once; false when it does not build on this driver. */
   static boolean compiles() {
     if (program != null) {
       return true;
@@ -59,7 +57,6 @@ final class CircleBatch implements CircleSink {
     return quads;
   }
 
-  /** Draws the built quads into the current framebuffer, optionally ignoring depth. */
   void draw(Matrix4fc viewProjection, ShadersModule module, float clock, boolean throughWalls) {
     trace(module.ringContour());
     Palette palette = module.ringPalette.get();

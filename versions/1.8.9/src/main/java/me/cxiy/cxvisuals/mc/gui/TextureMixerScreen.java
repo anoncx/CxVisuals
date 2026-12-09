@@ -6,7 +6,6 @@ import me.cxiy.cxvisuals.gui.Theme;
 import me.cxiy.cxvisuals.legacy.gpu.Gfx;
 import net.minecraft.client.gui.screen.Screen;
 
-/** The texture mixer studio, drawn with the shared interface code. */
 public final class TextureMixerScreen extends LegacyScreen {
   private static final float FROST = 22.0F;
   private static final int OPAQUE = 0xFF000000;

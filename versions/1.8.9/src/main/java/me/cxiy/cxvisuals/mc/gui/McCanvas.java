@@ -135,7 +135,6 @@ public final class McCanvas implements Canvas {
     }
   }
 
-  /** Marks whether the HUD can take clicks this frame; 1.8.9 has no clickable chat lines. */
   public static void interactive(boolean on) {}
 
   public static void chat(int messageId, Text message) {
@@ -146,7 +145,6 @@ public final class McCanvas implements Canvas {
     return ENGINE;
   }
 
-  /** The GL texture holding the distance-field glyphs of one atlas page. */
   public static int fontTexture(int page) {
     return TEXTURES.setup(page).textures()[0].id();
   }
@@ -647,7 +645,6 @@ public final class McCanvas implements Canvas {
     return true;
   }
 
-  /** Frees the textures behind every icon drawn so far; call on the render thread. */
   public static void releaseIcons() {
     ICONS.clear();
   }
@@ -740,12 +737,10 @@ public final class McCanvas implements Canvas {
     return true;
   }
 
-  /** Uploads any queued map tiles ahead of the first minimap draw. */
   public static void prepareMap(MapAtlas atlas) {
     MAPS.setup(atlas);
   }
 
-  /** Frees the map textures of an atlas that is no longer shown. */
   public static void releaseMap(MapAtlas atlas) {
     MAPS.release(atlas);
   }
@@ -1194,7 +1189,6 @@ public final class McCanvas implements Canvas {
             bounds, depth(), cut(matrix)));
   }
 
-  /** Sets where avatar previews come from; the canvas shows none until this is called. */
   public static void previews(ModelPreviews source) {
     previews = source;
   }

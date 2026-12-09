@@ -7,7 +7,6 @@ import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-/** Vertices in the ENTITY layout, streamed to the GPU and drawn as quads. */
 public final class Mesh implements VertexConsumer {
   private static final int STRIDE = 36;
   private static final int COLOR = 12;
@@ -85,7 +84,6 @@ public final class Mesh implements VertexConsumer {
     return (byte) ((int) (Math.max(-1.0F, Math.min(1.0F, value)) * 127.0F));
   }
 
-  /** Draws what was collected with the bound program, then empties the mesh. */
   public void draw() {
     if (isEmpty()) {
       return;

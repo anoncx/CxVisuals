@@ -12,7 +12,6 @@ import me.cxiy.cxvisuals.modules.map.TileKey;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.texture.SpriteAtlasTexture;
 
-/** Keeps each map atlas's colour and block-id textures current for the map shader. */
 final class MapTextures {
   private static final int UPLOADS_PER_FRAME = 6;
   private static final int BULK_UPLOADS = 10;
@@ -32,7 +31,6 @@ final class MapTextures {
   private final int[] sprites = new int[BlockPalette.TABLE];
   private final int[] zeros = new int[TileBaker.PIXELS];
 
-  /** Uploads pending tiles, then returns the textures for Sampler0 to Sampler2. */
   TextureSetup setup(MapAtlas atlas) {
     Slot slot = slots.computeIfAbsent(atlas, key -> new Slot());
     BlockPalette palette = atlas.palette();
@@ -75,7 +73,6 @@ final class MapTextures {
     return slot.setup;
   }
 
-  /** Deletes the atlas's GL textures and forgets it; call on the render thread. */
   void release(MapAtlas atlas) {
     Slot slot = slots.remove(atlas);
     if (slot != null) {

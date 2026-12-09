@@ -26,7 +26,6 @@ import org.joml.Vector3f;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
-/** Ribbon trails behind swung weapons, measured from the held item's pose, drawn in the world. */
 public final class Swings {
   private static final long CLOCK_WRAP = 3_600_000_000_000L;
   private static final long FLOOR_SPACING = 4_000_000L;
@@ -87,7 +86,6 @@ public final class Swings {
     return !broken && module != null && module.trailsLive();
   }
 
-  /** Drops every trail while there is no world or the module is off. */
   public static void tick(MinecraftClient mc) {
     if (mc.world == null || !live()) {
       WORLD.clear();
@@ -96,7 +94,6 @@ public final class Swings {
     }
   }
 
-  /** Stores the world camera's rotation and position once it is set up for the frame. */
   public static void view(float tickDelta) {
     Entity camera = MinecraftClient.getInstance().getCameraEntity();
     if (camera == null) {
@@ -110,7 +107,6 @@ public final class Swings {
     cameraZ = camera.prevZ + (camera.z - camera.prevZ) * tickDelta;
   }
 
-  /** Marks the item about to be drawn as a swung weapon of {@code owner}, when it qualifies. */
   public static void enter(LivingEntity owner, ItemStack stack, ModelTransformation.Mode mode) {
     swinger = null;
     if (EntityShaders.masking()
@@ -164,7 +160,6 @@ public final class Swings {
     return false;
   }
 
-  /** Adds the blade's current base and tip to its ribbon; call with the item's pose loaded. */
   public static void layer() {
     LivingEntity owner = swinger;
     if (owner == null) {
@@ -199,7 +194,6 @@ public final class Swings {
     VIEW_INVERSE.transformPosition(out);
   }
 
-  /** Draws every live trail into the world; call after the world is rendered and before the hand. */
   public static void render() {
     if (!live()) {
       return;

@@ -24,7 +24,6 @@ import net.minecraft.world.level.LevelInfo;
 import net.minecraft.world.level.LevelProperties;
 import net.minecraft.world.level.storage.WorldSaveException;
 
-/** Writes captured client chunks into a new 1.8.9 save folder on a background thread. */
 final class WorldWriter {
   private static final String VOID_PRESET = "3;minecraft:air;127";
   private static final int MEASURE_EVERY = 32;
@@ -68,12 +67,10 @@ final class WorldWriter {
     return bytes;
   }
 
-  /** True when this chunk was already written; call on the client thread. */
   boolean has(World world, Chunk chunk) {
     return keys.contains(new Key(world.dimension.getType(), chunk.chunkX, chunk.chunkZ));
   }
 
-  /** Serialises the chunk on the calling thread and queues the disk write. */
   void submit(World world, Chunk chunk) {
     ThreadedAnvilChunkStorage storage =
         storages.computeIfAbsent(
@@ -99,7 +96,6 @@ final class WorldWriter {
         });
   }
 
-  /** Flushes every queued chunk, writes level.dat and reports success; ends this writer. */
   void finish(
       BlockPos spawn, boolean creative, boolean empty, long seed, Consumer<Boolean> done) {
     int count = keys.size();
@@ -119,7 +115,6 @@ final class WorldWriter {
     worker.shutdown();
   }
 
-  /** Flushes what is queued, then deletes the half-written folder. */
   void discard(Runnable done) {
     worker.execute(
         () -> {

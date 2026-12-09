@@ -4,7 +4,6 @@ import me.cxiy.cxvisuals.gui.spatial.Warp;
 import me.cxiy.cxvisuals.legacy.gpu.Gfx;
 import org.joml.Matrix4f;
 
-/** Tilts everything drawn between {@code begin} or {@code place} and {@code end}. */
 public final class GuiTilt {
   private static final Matrix4f MATRIX = new Matrix4f();
   private static final float OPAQUE = 1.0F;
@@ -15,7 +14,6 @@ public final class GuiTilt {
 
   private GuiTilt() {}
 
-  /** Tilts by {@code warp}; {@code layered} draws flat offscreen first and tilts the result. */
   public static boolean begin(Gfx gfx, Warp warp, boolean layered) {
     if (open || warp.flat()) {
       return false;
@@ -32,7 +30,6 @@ public final class GuiTilt {
     return true;
   }
 
-  /** Draws offscreen and places the result with the 3x3 homography {@code rows}. */
   public static boolean place(Gfx gfx, float[] rows, float alpha) {
     if (open) {
       return false;

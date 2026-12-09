@@ -17,7 +17,6 @@ import net.minecraft.entity.player.ClientPlayerEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.chunk.Chunk;
 
-/** Scans loaded chunks into map regions using each block's vanilla map colour. */
 final class Cartographer {
   private static final float BUSY_SHARE = 0.11F;
   private static final float CALM_SHARE = 0.06F;
@@ -53,7 +52,6 @@ final class Cartographer {
     queue.clear();
   }
 
-  /** Queues every loaded chunk within {@code radius} of the player. */
   void everything(ClientWorld level, ClientPlayerEntity player, int radius) {
     int centreX = (int) Math.floor(player.x) >> 4;
     int centreZ = (int) Math.floor(player.z) >> 4;
@@ -70,7 +68,6 @@ final class Cartographer {
     queue.add(pack(pos.getX() >> 4, pos.getZ() >> 4));
   }
 
-  /** Rescans nearby chunks now and then, since 1.8.9 has no chunk-load event. */
   void tick(ClientWorld level, ClientPlayerEntity player, int radius) {
     if (++ticks % REFRESH_TICKS == 0) {
       everything(level, player, Math.min(radius, NEAR_RADIUS));

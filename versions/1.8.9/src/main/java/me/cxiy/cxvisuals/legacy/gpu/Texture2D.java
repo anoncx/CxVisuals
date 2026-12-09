@@ -7,7 +7,6 @@ import java.nio.IntBuffer;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
-/** An RGBA texture filled from Java pixel arrays. */
 public final class Texture2D {
   private final int id;
   private final int width;
@@ -32,12 +31,10 @@ public final class Texture2D {
     return id;
   }
 
-  /** Uploads pixels packed as 0xAARRGGBB, row by row from the top. */
   public void argb(int[] pixels) {
     upload(pixels, GL12.GL_BGRA);
   }
 
-  /** Uploads pixels packed as 0xAABBGGRR, row by row from the top. */
   public void abgr(int[] pixels) {
     upload(pixels, GL11.GL_RGBA);
   }
@@ -58,7 +55,6 @@ public final class Texture2D {
     GL11.glBindTexture(GL11.GL_TEXTURE_2D, previous);
   }
 
-  /** Uploads a rectangle of pixels packed as 0xAABBGGRR into the texture. */
   public void region(int x, int y, int w, int h, int[] pixels) {
     staging.clear();
     staging.put(pixels, 0, w * h);

@@ -8,11 +8,6 @@ import org.joml.Vector3f;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
-/**
- * The world camera's rotation, projection and eye position, captured once per frame after
- * setupCamera. The game's modelview moves the origin down by the eye height; that is undone, so
- * points are given relative to the eye. Third-person distance stays in the matrix.
- */
 public final class WorldView {
   private static final FloatBuffer BUFFER = BufferUtils.createFloatBuffer(16);
   private static final Matrix4f MODEL_VIEW = new Matrix4f();
@@ -30,7 +25,6 @@ public final class WorldView {
 
   private WorldView() {}
 
-  /** Reads the current GL matrices and the camera entity's interpolated eye position. */
   public static void capture(float partial) {
     Entity camera = MinecraftClient.getInstance().getCameraEntity();
     if (camera == null) {
@@ -49,12 +43,10 @@ public final class WorldView {
     ready = true;
   }
 
-  /** Counts captures, so a once-per-frame effect can tell whether it already ran. */
   public static long frame() {
     return frame;
   }
 
-  /** The partial tick of the frame the matrices were captured in. */
   public static float tickDelta() {
     return tickDelta;
   }
@@ -71,7 +63,6 @@ public final class WorldView {
     return PROJECTION;
   }
 
-  /** Projection times modelview, for clip-space transforms of camera-relative points. */
   public static Matrix4f lens() {
     return LENS;
   }
@@ -88,7 +79,6 @@ public final class WorldView {
     return z;
   }
 
-  /** Rotates a camera-space direction into world space; the result is reused by the next call. */
   public static Vector3f direction(float dx, float dy, float dz) {
     return INVERSE.transformDirection(AXIS.set(dx, dy, dz));
   }

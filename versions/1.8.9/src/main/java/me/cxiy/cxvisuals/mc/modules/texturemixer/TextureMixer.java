@@ -32,7 +32,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.resource.ResourcePackLoader;
 
-/** Mixes textures from several packs into one folder pack and reloads the game's resources. */
 public final class TextureMixer implements Studio.Host, Live {
   private static final String MIX_FOLDER = "CxVisuals Mix";
   private static final String GAME_VERSION = "1.8.9";
@@ -75,7 +74,6 @@ public final class TextureMixer implements Studio.Host, Live {
     this.state = module.live.get() ? State.APPLIED : State.OFF;
   }
 
-  /** Creates the module; the studio itself is built the first time it is opened. */
   public static TextureMixerModule create(McKeyBinder keys, ClientSettings client) {
     TextureMixerModule module =
         new TextureMixerModule(keys, TextureMixer::open, TextureMixer::reset);
@@ -83,28 +81,24 @@ public final class TextureMixer implements Studio.Host, Live {
     return module;
   }
 
-  /** Opens the studio screen over the current one. */
   public static void open() {
     if (self != null) {
       self.show();
     }
   }
 
-  /** Clears every picked texture. */
   public static void reset() {
     if (self != null) {
       self.ensure().mix().clear();
     }
   }
 
-  /** Handles the open key, saves the picks and applies pending changes. */
   public static void tick(MinecraftClient mc) {
     if (self != null) {
       self.update(mc);
     }
   }
 
-  /** Writes unapplied picks to the pack folder when the game closes. */
   public static void shutdown() {
     if (self != null) {
       self.flush();
@@ -178,7 +172,6 @@ public final class TextureMixer implements Studio.Host, Live {
     }
   }
 
-  /** Writes the mix pack and reloads resources; the reload blocks the client thread. */
   private void apply(MinecraftClient mc) {
     dirty = false;
     state = State.APPLYING;

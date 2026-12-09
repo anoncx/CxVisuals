@@ -7,7 +7,6 @@ import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL30;
 
-/** An offscreen colour texture with a depth texture, resized on demand. */
 public final class Target {
   private int framebuffer;
   private int color;
@@ -35,7 +34,6 @@ public final class Target {
     return height;
   }
 
-  /** Makes the textures {@code w} by {@code h}; their contents are lost when the size changes. */
   public void size(int w, int h) {
     if (framebuffer != 0 && w == width && h == height) {
       return;
