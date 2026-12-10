@@ -117,3 +117,18 @@ tasks {
         options.encoding = "UTF-8"
     }
 }
+
+val gradlew = layout.projectDirectory.file(if (System.getProperty("os.name").startsWith("Windows")) "gradlew.bat" else "gradlew").asFile.absolutePath
+
+mapOf(
+    "runClient26_2" to listOf("runClient", "-Pmc=26.2"),
+    "runClient26_3" to listOf("runClient", "-Pmc=26.3"),
+    "runClient1_8_9" to listOf("-p", "versions/1.8.9", "runClient"),
+).forEach { (name, arguments) ->
+    tasks.register<Exec>(name) {
+        group = "cxvisuals"
+        description = "Starts the dev client for Minecraft ${name.removePrefix("runClient").replace('_', '.')}"
+        workingDir = layout.projectDirectory.asFile
+        commandLine(listOf(gradlew) + arguments)
+    }
+}
